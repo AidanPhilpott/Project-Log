@@ -1,5 +1,5 @@
 ---
-name: pos-weekly-summary
+name: log-weekly-summary
 description: >-
   Draft this project's weekly (or sprint/period) status summary from what's already in
   the folder: meeting notes, decisions, open questions, overdue actions and plan changes
@@ -29,12 +29,12 @@ For the period, read:
 
 ## 3. Draft
 
-Use `_templates/weekly-summary.md`, filename `YYYY-MM-DD_week-N.md` (or `…_internal.md` / `…_client.md` with two audiences), dated to the **end** of the period.
+Use `_templates/weekly-summary.md`, frontmatter included, filename `YYYY-MM-DD_week-N_<audience>.md` (audience suffix optional if there's only one), dated to the **end** of the period. Audience names come from "Summary audiences" in `plan.md`; only an audience tagged `client` is client-facing. Set `final: true` only under the FINAL rule below, and `reconstructed` for reconstructions.
 
 - **Quiet week?** Still write it. Three lines saying it was quiet is a record; a missing week is a hole.
 - **Two audiences?** Write both from the same facts. The internal one can name friction and half-formed concerns. The client one **never** includes anything from a meeting note's "Internal only" section, and shouldn't name internal friction.
-- **FINAL:** before marking any summary FINAL, ask "Is work actually stopping on [end date]?" Never mark it FINAL while an open question with Area `End date` or `Scope` exists. If it is final, point readers at `closeout/`.
-- Take facts only from the files. If something the user mentions isn't documented, ask, or offer to log it through `pos-intake`.
+- **FINAL:** before marking any summary FINAL, ask "Is work actually stopping on [end date]?" Never mark it FINAL while an open question with Area `End date` or `Scope change` exists. If it is final, point readers at `closeout/`.
+- Take facts only from the files. If something the user mentions isn't documented, ask, or offer to log it through `log-intake`.
 
 ## 4. Reconstructions
 
@@ -42,4 +42,4 @@ When writing a past period after the fact, add a banner at the top: `> Reconstru
 
 ## 5. Confirm and record
 
-Show the draft(s), and save once the user is happy. Then update the date for **that audience** under `Last summary` in the `CLAUDE.md` Status block. Offer to send or paste it wherever the summary normally goes. Don't send anything without an explicit yes. If the project uses git, follow the branch-and-PR flow in `pos-intake`.
+Show the draft(s), and save once the user is happy. Then update the date for **that audience** under `Last summary` in the `CLAUDE.md` Status block. Offer to send or paste it wherever the summary normally goes. Don't send anything without an explicit yes. If the project uses git, follow the branch-and-PR flow in `log-intake`.

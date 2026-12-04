@@ -38,10 +38,10 @@ Open the folder in Claude (Claude Code or Cowork) and talk normally. Claude read
 
 | You want to… | Say something like… | Skill |
 |---|---|---|
-| File a transcript, deck, doc or notes | "Add this meeting to the project" (or drop it in `_raw/`) | `pos-intake` |
-| Send a status update | "Draft this week's client update" | `pos-weekly-summary` |
-| Check nothing has gone stale | "Health check" / "What's out of date?" | `pos-health-check` |
+| File a transcript, deck, doc or notes | "Add this meeting to the project" (or drop it in `_raw/`) | `log-intake` |
+| Send a status update | "Draft this week's client update" | `log-weekly-summary` |
+| Check nothing has gone stale | "Health check" / "What's out of date?" | `log-health-check` |
 | Write up a workflow or AI experiment | "Log an experiment" | `experiment-capture` |
 | Analyse research interviews | "Analyse this interview", then "synthesize interviews" | `research-1` … `research-5` |
 
-Every write is proposed first and listed afterwards. If this project uses git, changes land on a `<owner>/pos-*` branch with a PR, and a human merges. The full rules are in `CLAUDE.md`.
+Every write is proposed first and listed afterwards. If this project uses git, changes land on a `<owner>/log-*` branch with a PR, and a human merges. The full rules are in `CLAUDE.md`.

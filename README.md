@@ -1,6 +1,6 @@
-# Project Vault: Project Operating System v2
+# Project Log
 
-*Kit documentation. When you set up a project, `pos-setup` replaces this file with the project's own README (from `_kit/project-README.md`) and deletes `_kit/`.*
+*Kit documentation. When you set up a project, `log-setup` replaces this file with the project's own README (from `_kit/project-README.md`) and deletes `_kit/`.*
 
 A markdown-first, git-friendly project knowledge base that keeps a project legible to both people and AI assistants while it runs. Every fact has one home, every meeting gets a file, open questions have owners and dates, and a set of Claude skills does the filing, reporting and drift-checking for you.
 
@@ -8,7 +8,7 @@ A markdown-first, git-friendly project knowledge base that keeps a project legib
 
 Projects rarely fail for lack of information. They fail because the information is scattered and goes stale. Decisions live in someone's memory or a transcript nobody reopens. Open questions get asked once and then forgotten. The plan quietly stops describing reality while still looking authoritative. Status updates stop a few weeks before the work does, just when the handoff decisions are being made. And when someone new joins, or an AI assistant is asked to help, there's no reliable place to start.
 
-The vault fixes this by giving every project **one trustworthy, current record**: what we're doing, why, who decided what, what's still unknown, and how it ends.
+Project Log fixes this by giving every project **one trustworthy, current record**: what we're doing, why, who decided what, what's still unknown, and how it ends.
 
 ## How it works
 
@@ -30,7 +30,7 @@ The vault fixes this by giving every project **one trustworthy, current record**
 
 ## Where it comes from
 
-The foundations were laid across several complex projects, with more than 300 meetings between them. Each rule exists because its absence caused a real problem: a missed handoff, a forgotten question, a plan that drifted, or a summary that never got written. This is v2, an efficiency and reliability pass; see [`_kit/CHANGELOG.md`](_kit/CHANGELOG.md).
+The foundations were laid across several complex projects, with more than 300 meetings between them. Each rule exists because its absence caused a real problem: a missed handoff, a forgotten question, a plan that drifted, or a summary that never got written. This is v3: v2's efficiency and reliability pass plus a stricter, machine-readable format. See [`_kit/CHANGELOG.md`](_kit/CHANGELOG.md).
 
 ---
 
@@ -41,9 +41,9 @@ The foundations were laid across several complex projects, with more than 300 me
 Pick one:
 
 - **GitHub template / clone:** create a new repo from this one, or clone it and repoint `origin` at the project's repo.
-- **Plain folder:** copy the **entire contents, including the hidden `.claude/` folder and `.pos-setup-pending`**, into the project folder. In Finder, press ⌘⇧. to show hidden files.
+- **Plain folder:** copy the **entire contents, including the hidden `.claude/` folder and `.log-setup-pending`**, into the project folder. In Finder, press ⌘⇧. to show hidden files.
 
-One vault per project. Don't run several projects out of one folder.
+One log per project. Don't run several projects out of one folder.
 
 ### 2. (Optional) Drop in kickoff material
 
@@ -51,7 +51,7 @@ Put the brief, SOW, proposal or kickoff deck in `_raw/`. Setup reads it first an
 
 ### 3. Open the folder in Claude and say anything
 
-Claude sees `.pos-setup-pending` and runs `pos-setup` before your first request. It takes one focused conversation:
+Claude sees `.log-setup-pending` and runs `log-setup` before your first request. It takes one focused conversation:
 
 | Beat | What it asks |
 |---|---|
@@ -62,8 +62,8 @@ Claude sees `.pos-setup-pending` and runs `pos-setup` before your first request.
 
 It then fills in `CLAUDE.md` (including the Status block), `README.md`, `context/project-overview.md`, `people.md`, `plan.md` and `risks-and-assumptions.md`, prunes the modules you didn't choose, deletes `_kit/` and the marker, and lists anything left as `TBD` (each with a row in `open-questions.md`).
 
-- **Skip it:** say "skip setup". The marker is renamed to `.pos-setup-skipped` and won't nag you again.
-- **Resume or re-run:** rename it back, or create an empty `.pos-setup-pending`, and start a new session.
+- **Skip it:** say "skip setup". The marker is renamed to `.log-setup-skipped` and won't nag you again.
+- **Resume or re-run:** rename it back, or create an empty `.log-setup-pending`, and start a new session.
 
 ### Manual setup (no Claude, or you prefer to do it by hand)
 
@@ -72,11 +72,11 @@ It then fills in `CLAUDE.md` (including the Status block), `README.md`, `context
 3. Fill `context/project-overview.md`, `people.md`, `plan.md` (set **Reporting runs until** = the end date) and `risks-and-assumptions.md` (including tool dependencies).
 4. Delete the optional modules you won't use (`research/`, `design/`, `experiments/`) and their skills in `.claude/skills/`.
 5. Read `closeout/CHECKLIST.md` now.
-6. Delete `.pos-setup-pending` and `_kit/`.
+6. Delete `.log-setup-pending` and `_kit/`.
 
 ---
 
-## Using the vault day to day
+## Using it day to day
 
 The rhythm is: **material in → intake → context stays current → summaries go out → health check catches drift → close-out at the end.**
 
@@ -89,7 +89,7 @@ The rhythm is: **material in → intake → context stays current → summaries 
 - the end date is within 14 days, or today is past "Reporting until"
 - there's an open question about the end date
 
-If you're using git, it also lists unmerged `pos-*` branches and open PRs so you build on the latest notes.
+If you're using git, it also lists unmerged `log-*` branches and open PRs so you build on the latest notes.
 
 ### The working loop
 
@@ -116,22 +116,23 @@ If you're using git, it also lists unmerged `pos-*` branches and open PRs so you
 
 ### Git flow
 
-For git projects, every write from any skill goes on a personal branch `<owner>/pos-<topic>`, is committed and pushed, and ends in a PR. Claude never commits to the protected branch and never merges; a human does.
+For git projects, every write from any skill goes on a personal branch `<owner>/log-<topic>`, is committed and pushed, and ends in a PR. Claude never commits to the protected branch and never merges; a human does.
 
 ---
 
 ## The skills
 
-They live in `.claude/skills/<name>/SKILL.md`, where Claude Code and Cowork find them automatically. You don't need to name them: describe what you want and Claude picks the skill. If your tool doesn't discover skills, say "run the pos-intake skill" and Claude will read the file.
+They live in `.claude/skills/<name>/SKILL.md`, where Claude Code and Cowork find them automatically. You don't need to name them: describe what you want and Claude picks the skill. If your tool doesn't discover skills, say "run the log-intake skill" and Claude will read the file.
 
 ### Core (always kept)
 
 | Skill | Use it when | Say something like | What you get |
 |---|---|---|---|
-| `pos-setup` | First run, or reconfiguring | (automatic) · "re-run setup" | Filled `CLAUDE.md`, README and core context; pruned modules |
-| `pos-intake` | Any new material: transcripts, notes, decks, PDFs, Word docs, spreadsheets | "File this meeting" · "Add this to the project" · "Process what's in `_raw/`" | A combined update plan, then the meeting note + log row, context updates, decisions, open questions, and every conflict flagged. Multiple docs are processed oldest first. Research interviews are routed to `research/interviews/`. |
-| `pos-weekly-summary` | End of a reporting period | "Weekly update" · "Client update" · "Steering report" · "Sprint summary" | One summary per audience from that period's meetings, decisions, question changes and overdue actions. Missed periods are caught up as labelled reconstructions. |
-| `pos-health-check` | Something feels stale, the Status check flags it, or before a status meeting | "Health check" · "What's stale?" · "Is the folder up to date?" | A read-only drift report (stale questions, missing summaries, unlogged meetings, overdue actions, plan vs reality, hidden TBDs, unmerged branches, close-out readiness) with proposed fixes. It never fixes silently. |
+| `log-setup` | First run, or reconfiguring | (automatic) · "re-run setup" | Filled `CLAUDE.md`, README and core context; pruned modules |
+| `log-intake` | Any new material: transcripts, notes, decks, PDFs, Word docs, spreadsheets | "File this meeting" · "Add this to the project" · "Process what's in `_raw/`" | A combined update plan, then the meeting note + log row, context updates, decisions, open questions, and every conflict flagged. Multiple docs are processed oldest first. Research interviews are routed to `research/interviews/`. |
+| `log-weekly-summary` | End of a reporting period | "Weekly update" · "Client update" · "Steering report" · "Sprint summary" | One summary per audience from that period's meetings, decisions, question changes and overdue actions. Missed periods are caught up as labelled reconstructions. |
+| `log-health-check` | Something feels stale, the Status check flags it, or before a status meeting | "Health check" · "What's stale?" · "Is the folder up to date?" | A read-only drift report (stale questions, missing summaries, unlogged meetings, overdue actions, plan vs reality, hidden TBDs, unmerged branches, close-out readiness) with proposed fixes. It never fixes silently. |
+| `log-migrate` | A project was set up on an older kit (v1/v2) | "Migrate this project to v3" · "Upgrade the project log" | The project converted to the current format, on a copy first, with a conformance report and a count of anything that couldn't be carried across. |
 
 ### Optional modules
 
@@ -194,14 +195,3 @@ Need a module that isn't here (e.g. a `distilled/` folder)? See `_templates/READ
 
 Change the kit in this repo, on a branch, via PR. Note what changed and why in `_kit/CHANGELOG.md`. Opening this repo in Claude will trigger the setup interview (the marker is part of the kit); say "skip setup" for the session, and don't commit the renamed marker.
 
----
-
-<details>
-<summary><sub>Wait, what does POS stand for?</sub></summary>
-<br>
-
-**POS stands for Project Operating System.** It doesn't have any other meaning. I don't know what you're talking about.
-
-Please stop asking.
-
-</details>

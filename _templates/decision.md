@@ -1,7 +1,14 @@
-# Decision: [Title]
+---
+type: decision
+date: YYYY-MM-DD
+made_by: []                   # who actually made the call, not who was in the room
+status: decided               # decided | provisional | superseded
+superseded_by:                # path, if superseded
+changes: none                 # none | timeline | scope | timeline+scope
+source: ""                    # meeting note path / email / conversation
+---
 
-**Date:** YYYY-MM-DD · **Made by:** [Who actually made the call, not who was in the room] · **Status:** Decided / Provisional / Superseded by [link]
-**Source:** [Meeting note link / email / conversation]
+# Decision: [Title]
 
 ## Context
 
@@ -31,7 +38,7 @@
 - [ ] Scope table (`project-overview.md`) and MVP boundary (`future-state.md`) updated; changed rows marked `(changed YYYY-MM-DD, see this decision)`
 - [ ] Success criteria and benefit claims re-checked
 - [ ] Reporting confirmed to continue to the new end date, per audience
-- [ ] Related `End date` / `Scope` open questions closed
+- [ ] Related `End date` / `Scope change` open questions closed
 - [ ] Team told
 
 ## Revisit when
