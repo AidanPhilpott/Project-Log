@@ -6,8 +6,9 @@ description: >-
   summaries; Q-nnn IDs and strict Status values on open questions; ISO dates and Done
   values in action tables; declared summary audiences; the Kit: v3 Status block; v3
   skills and templates. One reviewable change set, nothing deleted. Use when the user says
-  "migrate this project to v3", "upgrade the project log", "run log-migrate", or when the health
-  check reports "pre-v3 format".
+  "migrate this project to v3", "run log-migrate", when log-upgrade hands off because the
+  format is behind, or when the health check reports "pre-v3 format". For newer skills and
+  templates without a format change, use log-upgrade instead.
 ---
 
 # Project Log migrate (v1/v2 → v3)
