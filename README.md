@@ -132,7 +132,8 @@ They live in `.claude/skills/<name>/SKILL.md`, where Claude Code and Cowork find
 | `log-intake` | Any new material: transcripts, notes, decks, PDFs, Word docs, spreadsheets | "File this meeting" · "Add this to the project" · "Process what's in `_raw/`" | A combined update plan, then the meeting note + log row, context updates, decisions, open questions, and every conflict flagged. Multiple docs are processed oldest first. Research interviews are routed to `research/interviews/`. |
 | `log-weekly-summary` | End of a reporting period | "Weekly update" · "Client update" · "Steering report" · "Sprint summary" | One summary per audience from that period's meetings, decisions, question changes and overdue actions. Missed periods are caught up as labelled reconstructions. |
 | `log-health-check` | Something feels stale, the Status check flags it, or before a status meeting | "Health check" · "What's stale?" · "Is the folder up to date?" | A read-only drift report (stale questions, missing summaries, unlogged meetings, overdue actions, plan vs reality, hidden TBDs, unmerged branches, close-out readiness) with proposed fixes. It never fixes silently. |
-| `log-migrate` | A project was set up on an older kit (v1/v2) | "Migrate this project to v3" · "Upgrade the project log" | The project converted to the current format, on a copy first, with a conformance report and a count of anything that couldn't be carried across. |
+| `log-upgrade` | A newer kit is out, or the project still uses `pos-*` skill names | "Upgrade the kit" · "Are we on the latest Project Log?" | A plan of what will change, then untouched kit files replaced, old names renamed, `CLAUDE.md` merged with you, and any edited kit file shown as a diff to decide on. Hands off to `log-migrate` if the format is behind. |
+| `log-migrate` | `log-upgrade` finds the format is behind (v1/v2 → v3) | "Migrate this project to v3" | The project converted to the current format, on a copy first, with a conformance report and a count of anything that couldn't be carried across. |
 
 ### Optional modules
 
@@ -175,7 +176,9 @@ The research pipeline runs `interviews/ → analysis/ → synthesis/ → outputs
 ├── _templates/          ← blank templates; copy, never edit in place
 ├── _raw/                ← local-only originals (git-ignored)
 ├── _kit/                ← kit-only docs; deleted at setup
-└── .claude/skills/      ← the skills that run this system (hidden folder)
+└── .claude/             ← hidden folder
+    ├── skills/          ← the skills that run this system
+    └── kit.json         ← kit release + file fingerprints, used by log-upgrade
 ```
 
 Need a module that isn't here (e.g. a `distilled/` folder)? See `_templates/README.md`: add a template, a folder and a routing row in `CLAUDE.md`.
@@ -191,7 +194,31 @@ Need a module that isn't here (e.g. a `distilled/` folder)? See `_templates/READ
 - **Plan for the ending at the beginning.** Documentation usually stops 3–4 weeks before the work does, right in the middle of the handoff decisions.
 - **Meetings or summaries stopping while work continues** is this system's most common failure. The Status block and health check exist to catch it.
 
+## Keeping projects up to date
+
+A project made from this template is a copy: later changes here don't reach it on their own. To bring one up to date, open it in Claude and say **"upgrade the kit"**. `log-upgrade` fetches the latest release from this repo and:
+
+- replaces kit files (skills, templates) the project hasn't edited
+- renames old `pos-*` skills to `log-*`
+- merges the kit's rule changes into the project's `CLAUDE.md` with you, keeping everything project-specific
+- shows any kit file the project *has* edited as a diff, so you decide what to keep
+- hands off to `log-migrate` if the file format has moved on
+
+`.claude/kit.json` makes this work. It records the release, and a fingerprint of every kit file in this and earlier releases, so the upgrade can tell an untouched copy from an edited one. Project settings belong in `CLAUDE.md`, never in the skill files, so skills stay replaceable.
+
 ## Maintaining the kit
 
-Change the kit in this repo, on a branch, via PR. Note what changed and why in `_kit/CHANGELOG.md`. Opening this repo in Claude will trigger the setup interview (the marker is part of the kit); say "skip setup" for the session, and don't commit the renamed marker.
+Change the kit in this repo, on a branch, via PR. Opening this repo in Claude will trigger the setup interview (the marker is part of the kit); say "skip setup" for the session, and don't commit the renamed marker.
+
+**Releasing a version:**
+
+1. Note what changed and why in `_kit/CHANGELOG.md`.
+2. Bump `version` in `.claude/kit.json`: patch (3.1.**1**) for fixes, minor (3.**2**.0) for new or changed skills, major (**4**.0.0) when the file format changes. A major release also bumps `format` and needs `log-migrate` updated.
+3. Refresh the fingerprints. The previous release's are kept automatically, so older projects are still recognised:
+   ```bash
+   python3 -I .claude/skills/log-upgrade/helpers/kit_upgrade.py build .
+   python3 -I .claude/skills/log-upgrade/helpers/kit_upgrade.py check .
+   ```
+   Run `build` last, after every other change; `check` fails if anything changed since. Projects upgraded from a stale manifest would see the changed files as edited.
+4. Commit in the same PR. After it's merged, tag it: `git tag v3.1.0 && git push --tags`.
 

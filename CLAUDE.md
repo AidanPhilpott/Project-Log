@@ -87,6 +87,7 @@ Each fact lives in **one** file. Everywhere else links to it rather than restati
 | The reporting period ends | Offer to run `log-weekly-summary`. |
 | The Status check above flags something | Offer `log-health-check`. Say so directly if meetings or summaries have stopped while work continues. That drift is this system's most common failure. |
 | The final two weeks begin | Work through `closeout/CHECKLIST.md`. Documentation goes **up** at the end, not down. |
+| The user wants the latest kit, or skills still have `pos-*` names | Run `log-upgrade`. |
 
 ---
 
@@ -95,6 +96,8 @@ Each fact lives in **one** file. Everywhere else links to it rather than restati
 *(Setup deletes this section for non-git projects.)*
 
 This applies to **every** write, from any skill. At session start, list unmerged `<owner>/log-*` branches and open PRs. If any exist, say so and work on top of them; otherwise the default branch is missing recent notes. Never commit to the protected branch, and never complete a merge; a human does that. Full procedure: the git section of `log-intake`.
+
+`Host: [GitHub / Azure DevOps / GitLab]` · `PR command: [e.g. gh pr create, filled in at setup]` · `Protected branch: [main]`
 
 ---
 

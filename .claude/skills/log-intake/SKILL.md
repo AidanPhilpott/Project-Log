@@ -64,7 +64,7 @@ Show: files created, files edited (one line each), conflicts still open (now log
 
 ## If this project uses git
 
-*(Setup deletes this section for non-git projects.)*
+*(Skip this section if `CLAUDE.md` has no Git section: the project doesn't use git.)*
 
 - **Never commit to the protected branch, and never complete the merge.** A human reviews and merges.
 - **Before writing:** list unmerged `<owner>/log-*` branches and open PRs. If earlier intake work is still unmerged, tell the user and branch from it (or add to it), not from the default branch. Otherwise you'll be working without the latest notes.
@@ -75,5 +75,5 @@ Show: files created, files edited (one line each), conflicts still open (now log
   git commit -m "Log intake: <what was filed>"
   git push -u origin <branch>
   ```
-- Open the PR with: `[HOST PR COMMAND: filled in at setup]`. If no CLI is available, give the user a ready-to-click PR link.
+- Open the PR with the **PR command** in `CLAUDE.md`'s Git section. If no CLI is available, give the user a ready-to-click PR link.
 - Report back: what was filed and where, unresolved conflicts, the branch, and the PR link. Remind them the merge is theirs. The same branch-and-PR flow applies to writes from `log-weekly-summary`, `log-health-check` fixes and the timeline-change steps.
