@@ -11,6 +11,6 @@
 
 ## Heard but not yet defined
 
-> Remove each one once it's defined above. `pos-health-check` flags items older than two weeks.
+> Remove each one once it's defined above. `log-health-check` flags items older than two weeks.
 
 - [Term]: heard in [meeting, YYYY-MM-DD], ask [person]

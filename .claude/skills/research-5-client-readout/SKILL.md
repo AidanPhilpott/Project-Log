@@ -6,7 +6,7 @@ description: >
   quotes, jobs to be done, design principles and decision framing. Use when the user asks for
   a "research readout", "findings readout", "insight cards", "run stage 5", or provides a
   Stage 3 synthesis and wants to present it to stakeholders. Not for status updates or
-  general client deliverables (use `pos-weekly-summary` for updates).
+  general client deliverables (use `log-weekly-summary` for updates).
 ---
 
 # Stage 5 — Client-Facing Readout

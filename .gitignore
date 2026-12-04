@@ -9,3 +9,6 @@ _raw/*
 
 # Machine-specific Claude settings
 .claude/settings.local.json
+
+# Python bytecode
+__pycache__/

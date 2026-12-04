@@ -6,7 +6,7 @@ description: >-
   quotes, surprises, actions), with a confidence label on every claim. Use when the user
   provides a research interview transcript (one participant interviewed about their work)
   and asks to "analyse this interview", "write up this interview", or "run stage 1", or
-  when `pos-intake` hands one over. One transcript per run.
+  when `log-intake` hands one over. One transcript per run.
 ---
 
 # Stage 1: Individual interview analysis
@@ -22,4 +22,4 @@ description: >-
 5. Aim for 3–5 themes, 5–8 quotes and up to 5 pain points. Fewer is fine if the interview is thin; don't pad.
 6. Preserve the inconvenient: points that contradict the team's assumptions go in **Surprises**, even if they're mentioned only once.
 7. Leave the participant profile fields `TBD` where the transcript doesn't say. Don't guess roles or seniority.
-8. After writing, point out anything that should go into project context (new terms → glossary, new people, open questions) and offer to route it via `pos-intake`.
+8. After writing, point out anything that should go into project context (new terms → glossary, new people, open questions) and offer to route it via `log-intake`.

@@ -1,8 +1,14 @@
-# [Meeting title]
+---
+type: meeting
+date: YYYY-MM-DD
+time: "HH:MM–HH:MM TZ"        # or blank
+format: video                 # video | in-person | hybrid
+source: transcript            # transcript | notes | summary | reconstructed
+source_files: []              # e.g. ["_raw/2026-10-30_review.vtt"]
+attendees: []                 # e.g. ["Sam Lee", "Marcus Hill (Acme)"]
+---
 
-**Date:** YYYY-MM-DD · **Time:** [HH:MM–HH:MM TZ] · **Format:** [Video / In person / Hybrid]
-**Attendees:** [Our team: names] · [Counterpart: names]
-**Source:** [Transcript / Live notes / Summary from [name] / Reconstructed on YYYY-MM-DD from [sources]]
+# [Meeting title]
 
 ## Context
 
@@ -26,9 +32,11 @@
 
 ## Actions
 
+> `Due` is `YYYY-MM-DD` or blank; put "before the review" etc. in the Action text. `Done` is `[ ]`, `[x] YYYY-MM-DD`, or `[-]` (dropped).
+
 | Action | Owner | Due | Done |
 |---|---|---|---|
-| [Action] | [Name] | [Date] | [ ] |
+| [Action] | [Name] | [YYYY-MM-DD] | [ ] |
 
 ## Internal only
 
@@ -36,6 +44,6 @@
 
 ## What this changes
 
-[Which context files were updated and why. New open questions go to `context/open-questions.md`; list them here as links, not duplicates.]
+[Which context files were updated and why. New open questions go to `context/open-questions.md`; list them here by ID (e.g. Q-014), not as duplicates.]
 
 - `[file]`: [change]

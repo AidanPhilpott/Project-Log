@@ -1,4 +1,28 @@
-# Changelog: v1 → v2
+# Changelog
+
+## v2 → v3 (2026-11-19): a stricter, machine-readable format
+
+v3 keeps everything in v2 and makes the files reliably machine-readable, so health checks, migration scripts and any companion app can parse them without guessing. The app itself lives in its own repo; this kit is the format it reads.
+
+- **YAML frontmatter** on meetings, decisions and summaries, replacing the bold metadata lines (`_templates/`).
+- **Question IDs** (`Q-nnn`), Status restricted to `OPEN`/`ASKED`, a new **Notes** column for commentary.
+- **Strict dates** in every table date cell (`YYYY-MM-DD` or blank), and fixed action **Done** values: `[ ]`, `[x] YYYY-MM-DD`, `[-]`.
+- **`Kit: v3`** in the Status block, whose format is now fixed. **Audiences declared** in `plan.md` as `name: internal|client`; the `plan.md` columns are Planned / Revised.
+- **Fixed headings and columns** listed in `_templates/README.md`, plus a ~300-character cell limit (CLAUDE.md Rule 9).
+- **Health checks 14 (sync conflict copies and iCloud placeholders) and 15 (format conformance).** Intake checks its own output against the format before finishing.
+- **New `log-migrate` skill** with tested helpers. First run: a local duplicate of a large live project (138 meetings, 55 decisions, 9 summaries, 187 open questions). Result: zero conformance violations, zero unexpected lost words, nothing deleted, original untouched. Fixes found during that run are built into the skill: decision statuses like "working plan, not confirmed" become `provisional`; heading qualifiers are kept; answered questions keep their Blocks text; the checker must catch planted errors before its zero is trusted; question Areas are judged by Claude, not keyword-matched (147 of 185 corrected on that project).
+- **`Scope change` replaces `Scope` as the special Area** for a floated scope change; `Scope` is now an ordinary Area. Found while building the companion app's reader: the test project had 34 ordinary scope questions, which the app would otherwise have pinned as must-fix.
+- **Two new question Areas:** `Design` (how something should look or behave) and `People` (who someone is, who owns what). On the test project, 71 of 185 open questions were design questions with no good home in the v2 list.
+
+## Project Log rename (2026-12-04)
+
+- **Renamed from "Project Operating System" to Project Log.** Skills are now `log-setup`, `log-intake`, `log-weekly-summary`, `log-health-check` and `log-migrate`; the setup marker is `.log-setup-pending`; git branches are `<owner>/log-<topic>`; the companion CLI is `project-log`. Projects set up on an older kit keep working, but their `CLAUDE.md` and `.claude/skills/` still use the old names until upgraded.
+- **The Nov 22 README work (section 8 below) is carried into v3**: the root README is the kit guide, and the project README template lives in `_kit/project-README.md`.
+- **The app's architecture plan was moved out** to the app's own repo. Client and project names were removed from examples and this changelog.
+
+---
+
+# v1 → v2
 
 *Reviewed 2026-11-19 against v1, plus how it was actually used on two live projects.*
 
@@ -15,7 +39,7 @@
 
 ## 1. Efficiency: less context loaded, fewer files read
 
-- **The setup interview moved out of `CLAUDE.md` into the `pos-setup` skill.** In v1, about 5 KB of interview instructions loaded in every session for the life of the project, long after setup had finished. Now `CLAUDE.md` carries a two-line trigger, and the interview loads only when it's needed.
+- **The setup interview moved out of `CLAUDE.md` into the `log-setup` skill.** In v1, about 5 KB of interview instructions loaded in every session for the life of the project, long after setup had finished. Now `CLAUDE.md` carries a two-line trigger, and the interview loads only when it's needed.
 - **One routing table instead of three.** v1 had "What goes where" and "Key reference points" in CLAUDE.md, a third copy in the intake skill, and a folder map in three files. v2 keeps one routing table (in CLAUDE.md) and one folder map (in README).
 - **"Read on demand" instruction.** CLAUDE.md now tells Claude not to preload the whole `context/` folder and to use the routing table to fetch only what's relevant.
 - **Single source of truth per fact.** Duplicated sections were removed and replaced with one-line pointers:
@@ -52,9 +76,9 @@
 
 ## 4. New capabilities
 
-- **`pos-weekly-summary` skill.** Drafts the summary from that period's meetings, decisions and question changes; detects missed periods and writes labelled reconstructions; marks the last one FINAL. This directly addresses the cadence drift that v1 identifies as its most common failure.
-- **`pos-health-check` skill.** A 10-point drift audit: `ASKED` questions older than 14 days, missing summaries, a **reporting end date earlier than the project end date** (the extended-project failure), meeting files missing from the log, decisions not recorded, stale milestones, leftover placeholders, glossary backlog, and close-out readiness. It's read-only and proposes fixes.
-- **Setup can start from documents.** Step 0 of `pos-setup` reads a brief or SOW first and asks only about the gaps.
+- **`log-weekly-summary` skill.** Drafts the summary from that period's meetings, decisions and question changes; detects missed periods and writes labelled reconstructions; marks the last one FINAL. This directly addresses the cadence drift that v1 identifies as its most common failure.
+- **`log-health-check` skill.** A 10-point drift audit: `ASKED` questions older than 14 days, missing summaries, a **reporting end date earlier than the project end date** (the extended-project failure), meeting files missing from the log, decisions not recorded, stale milestones, leftover placeholders, glossary backlog, and close-out readiness. It's read-only and proposes fixes.
+- **Setup can start from documents.** Step 0 of `log-setup` reads a brief or SOW first and asks only about the gaps.
 - **Setup verifies itself.** It searches for leftover `[` placeholders at the end and lists them.
 - **`plan.md` has an explicit "Reporting runs until" field,** shown alongside the end date with a "must move whenever End moves" note. It also has Planned vs Actual columns, so stale metadata gets corrected without overwriting history.
 - **Beat 4 answers have dedicated homes:** benefit claims → a table in `project-overview.md`; tool dependencies → a table in `risks-and-assumptions.md`; "how this ends" → a section in `plan.md`.
@@ -78,9 +102,9 @@ Claude Fable 5.2 was given the kit (without this changelog) and asked to break i
 2. **Unresolved conflicts lived only in chat.** They now become `ASKED` open questions owned by the lead, listing the files left un-updated.
 3. **Contradiction and FINAL risk.** CLAUDE.md said to act when a change is "mentioned"; intake said only when it's "agreed". Now both say *agreed*, and floated changes become `End date` / `Scope` questions. No summary can be marked FINAL while one is open, or without asking "is work actually stopping?"
 4. **The header held a second copy of dates and team.** Dates now live only in `plan.md` (mirrored in the Status block); the header and README point to `plan.md` and `people.md`.
-5. **Unmerged git work was invisible.** CLAUDE.md now has a Git section covering all writes: at session start, list unmerged `pos-*` branches and open PRs and work on top of them. The health check flags them (check 13).
+5. **Unmerged git work was invisible.** CLAUDE.md now has a Git section covering all writes: at session start, list unmerged `log-*` branches and open PRs and work on top of them. The health check flags them (check 13).
 6. **Team changes and actions.** `people.md` has Since / Until (replaced by) columns, and there's a new events row for joiners and leavers (reassign their questions and actions). Meeting actions have a Done column; weekly summaries and the health check (check 7) report overdue ones.
-7. **Setup safety.** Setup never deletes a module folder with content in it, every `TBD` gets an open-question row, the health check searches for `TBD`, and "skip setup" renames the marker to `.pos-setup-skipped` instead of asking every session.
+7. **Setup safety.** Setup never deletes a module folder with content in it, every `TBD` gets an open-question row, the health check searches for `TBD`, and "skip setup" renames the marker to `.log-setup-skipped` instead of asking every session.
 8. **Timeline steps were single-use and date-only.** The checklist section is now numbered steps, ticked in each decision record (a new block in `_templates/decision.md`), so a second extension starts from a clean list. It covers re-scopes too (scope table, MVP boundary, success criteria). Checks use "effective date = Revised if filled, else Planned". The close-out readiness check judges by files that exist, not checkboxes.
 9. **Who can agree a change was undefined.** `people.md` has a "Can agree scope/dates?" column. Rule 1 now says a more recent statement doesn't automatically win between two people, and only someone marked `Y` makes a change agreed.
 10. **Two audiences.** The health check counts summaries per audience, and the cadence has an effective date. Meeting notes have an **Internal only** section that never goes into client drafts.
@@ -98,7 +122,7 @@ The full simulation was re-run on the updated kit. Setup, intake and the health 
 ## 8. Kit README and usage guide (2026-11-22)
 
 - **The root `README.md` is now the kit guide**, so the repo's landing page explains the vault: starting a project, the day-to-day loop, and every skill with example phrasings. It absorbs the old `_kit/SETUP.md`, which is removed.
-- **The project README template moved to `_kit/project-README.md`.** `pos-setup` copies it over the root README, then deletes `_kit/` as before.
+- **The project README template moved to `_kit/project-README.md`.** `log-setup` copies it over the root README, then deletes `_kit/` as before.
 - **The project README gained a "Working in this folder" table** (what to say, which skill runs), so teammates keep the usage guidance after setup.
 
 ## Unchanged, deliberately
