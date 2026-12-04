@@ -1,7 +1,14 @@
-# Week [N] update: [date range]
+---
+type: summary
+period_end: YYYY-MM-DD
+week: N
+audience: internal            # must match a name declared under "Summary audiences" in context/plan.md
+final: false                  # true only once work is confirmed to stop (see log-weekly-summary)
+reconstructed: false          # or the date it was reconstructed, with sources in the banner
+prepared_by: ""
+---
 
-**Project:** [Name] · **Period:** [Week N / Sprint N of M] · **Prepared by:** [Name] · **Audience:** [Internal / Client]
-<!-- If this is the last summary before the reporting end date, add: **FINAL SUMMARY** (close-out material is in closeout/) -->
+# Week [N] update: [date range]
 
 ## This period
 

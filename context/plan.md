@@ -3,16 +3,18 @@
 > Canonical home for dates. A plan that has quietly stopped describing the project still looks authoritative, which makes it worse than no plan. When anything moves, fill in the **Revised** column (don't overwrite Planned), log the change in `decisions/`, and update the Status block in `CLAUDE.md`.
 >
 > **Effective value = Revised if it's filled in, otherwise Planned.** All checks use the effective value.
+>
+> **Summary audiences** are declared as `name: internal|client` pairs (e.g. `team: internal, acme-steering: client`). Summary frontmatter uses these names; only audiences tagged `client` may ever receive client-facing material. All dates in tables are `YYYY-MM-DD` or blank.
 
 ## At a glance
 
-| | Planned | Actual / revised |
+| | Planned | Revised |
 |---|---|---|
 | **Start** | [YYYY-MM-DD] | |
 | **End** | [YYYY-MM-DD or ongoing] | |
 | **Reporting cadence** | [weekly / biweekly / sprint-end / none], from [YYYY-MM-DD] | [new cadence], from [YYYY-MM-DD] |
 | **Reporting runs until** | [= End date] | ← must move whenever End moves |
-| **Summary audiences** | [internal / internal + client] | |
+| **Summary audiences** | [internal: internal] or [internal: internal, client: client] | |
 | **Cost / payment terms** | [contract projects only; delete otherwise] | |
 
 ## Timeline and milestones

@@ -6,7 +6,7 @@ description: >-
   and how to reproduce it. Then write the entry into `experiments/` and index it. Use when
   someone says "I just tried a workflow", "log an experiment", "write up this experiment",
   "capture what I built", or wants a share-out or retro on an AI-supported task. Not for
-  meeting notes or general write-ups (use `pos-intake`).
+  meeting notes or general write-ups (use `log-intake`).
 ---
 
 # Experiment capture
