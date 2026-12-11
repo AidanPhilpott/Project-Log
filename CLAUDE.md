@@ -20,9 +20,11 @@ Read this first, every session. It is deliberately short: read other files **on 
 
 > Kept current by `log-intake`, `log-weekly-summary` and the timeline-change steps. Copied from `context/plan.md`, which wins if they ever differ. Format is fixed (the v3 app reads it): one `Key: value` per code span.
 
-`Kit: v3` · `End: [YYYY-MM-DD]` · `Reporting until: [YYYY-MM-DD]` · `Cadence: [weekly]` · `Meetings: [weekly]` · `Last summary: [internal none · client none]` · `Last meeting note: [none]`
+`Kit: v3` · `State: active` · `End: [YYYY-MM-DD]` · `Reporting until: [YYYY-MM-DD]` · `Cadence: [weekly]` · `Meetings: [weekly]` · `Last summary: [internal none · client none]` · `Last meeting note: [none]`
 
-**Every session, before the user's request:** compare these dates with today's date (from the environment; ask if you don't have it). Say so in one line, then carry on with the request, if:
+**If `State` is `closed YYYY-MM-DD`:** the project is finished and kept for reference. Skip the checks below and don't offer weekly summaries. Before filing new material, ask whether it belongs to this closed project. Start from `closeout/` (the project summary, if there is one).
+
+**Otherwise, every session, before the user's request:** compare these dates with today's date (from the environment; ask if you don't have it). Say so in one line, then carry on with the request, if:
 - a summary is overdue for the cadence, for **any** audience (judge by the oldest)
 - the last meeting note is older than twice the `Meetings` interval
 - `End` is within 14 days
@@ -56,6 +58,7 @@ Each fact lives in **one** file. Everywhere else links to it rather than restati
 | Design reviews, prototypes | `design/` | |
 | A workflow/tooling experiment | `experiments/` | `experiment-capture` |
 | Anything about how the project ends | `closeout/` | `closeout/CHECKLIST.md` |
+| Project summary, asset register ("bagging"), case-study leads | `closeout/YYYY-MM-DD_<type>.md` | `log-closeout` |
 | Raw originals (transcripts, PDFs, exports) | `_raw/` (local only, git-ignored) | |
 
 **Does NOT go in this folder:** [Filled in at setup. Default: live confidential data, PII, credentials. This folder holds working notes and synthesis, not the system of record.]
@@ -87,6 +90,7 @@ Each fact lives in **one** file. Everywhere else links to it rather than restati
 | The reporting period ends | Offer to run `log-weekly-summary`. |
 | The Status check above flags something | Offer `log-health-check`. Say so directly if meetings or summaries have stopped while work continues. That drift is this system's most common failure. |
 | The final two weeks begin | Work through `closeout/CHECKLIST.md`. Documentation goes **up** at the end, not down. |
+| The work has stopped, or someone asks to bag the project | Run `log-closeout`: summary, asset register, case-study leads, and marking the project closed. |
 | The user wants the latest kit, or skills still have `pos-*` names | Run `log-upgrade`. |
 
 ---

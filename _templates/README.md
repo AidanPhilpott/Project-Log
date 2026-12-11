@@ -11,6 +11,9 @@ Blank templates. **Copy one, never edit it in place.** Keeping templates out of 
 | `retrospective.md` | `closeout/YYYY-MM-DD_retrospective.md` |
 | `feedback-and-outcomes.md` | `closeout/YYYY-MM-DD_feedback-and-outcomes.md` |
 | `deliverables-index.md` | `closeout/YYYY-MM-DD_deliverables-index.md` |
+| `project-summary.md` | `closeout/YYYY-MM-DD_project-summary.md` (via `log-closeout`) |
+| `asset-register.md` | `closeout/YYYY-MM-DD_asset-register.md` (via `log-closeout`) |
+| `case-study-leads.md` | `closeout/YYYY-MM-DD_case-study-leads.md` (via `log-closeout`) |
 
 The research stage templates live inside their skills (`.claude/skills/research-*`).
 

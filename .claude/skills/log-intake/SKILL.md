@@ -19,6 +19,8 @@ description: >-
 
 ## 1. Read everything properly
 
+- **Closed project?** If the Status block says `State: closed`, ask first whether this material belongs here (a late piece of feedback or a post-close follow-up) or to a new project. If it belongs, file it as normal and note the date it arrived after close.
+
 - Locate the material: attached, pasted, a path, or files in `_raw/`. A `_raw/` file is **new** if no `source_files` entry (or, in pre-v3 notes, `Source:` line) in `meetings/` or `research/` cites its filename. If something is attached but you can't see a path, ask.
 - Use the right reader: PDF → `pdf` skill · Word → `docx` · PowerPoint → `pptx` · Excel/CSV → `xlsx` · text/markdown → read directly.
 - **Read it in full; don't skim.** With several documents, process them **oldest first**, so later material correctly supersedes earlier material.

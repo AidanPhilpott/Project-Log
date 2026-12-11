@@ -13,6 +13,8 @@ description: >-
 
 ## 1. Establish the period
 
+- **Closed project?** If the Status block says `State: closed`, reporting has ended. Don't draft a new period unless the user asks for a catch-up of a period **before** the close date; mark it as a reconstruction.
+
 - Read `context/plan.md` for the cadence (and its effective date), the audiences, and the **reporting end date**. Use Revised values where they're filled in, otherwise Planned.
 - Find the latest summary in `weekly-summaries/` **for each audience**. The new period starts the day after it ends.
 - **If more than one period is missing** for any audience, say so. Offer to write one entry per missing period, each marked as a reconstruction (see step 4). Don't silently roll several weeks into one.
