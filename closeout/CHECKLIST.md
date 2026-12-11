@@ -39,7 +39,8 @@ These steps can happen more than once per project, so **they're not ticked here.
 - [ ] **Send the wrap-up messages,** one per audience with every link consolidated. Save copies in `closeout/communications/`.
 - [ ] **Write the final weekly summary**, marked FINAL.
 - [ ] **Capture inbound feedback** verbatim and attributed, as it arrives.
-- [ ] **Update `README.md` and `CLAUDE.md`** (including the Status block) to say the project is closed, and point at this folder.
+- [ ] **Run `log-closeout`:** project summary, then (if the agreement allows) the asset register and case-study leads.
+- [ ] **Mark the project closed** (`log-closeout` part D): `State: closed YYYY-MM-DD` in the Status block, a banner in `README.md` pointing at this folder, open questions settled.
 
 ## After close
 

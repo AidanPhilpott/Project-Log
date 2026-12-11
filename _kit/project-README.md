@@ -43,6 +43,7 @@ Open the folder in Claude (Claude Code or Cowork) and talk normally. Claude read
 | Check nothing has gone stale | "Health check" / "What's out of date?" | `log-health-check` |
 | Write up a workflow or AI experiment | "Log an experiment" | `experiment-capture` |
 | Analyse research interviews | "Analyse this interview", then "synthesize interviews" | `research-1` … `research-5` |
+| Close the project, or bag it for case studies | "Close out the project" · "Bag this project" | `log-closeout` |
 | Get the latest kit | "Upgrade the kit" | `log-upgrade` |
 
 Every write is proposed first and listed afterwards. If this project uses git, changes land on a `<owner>/log-*` branch with a PR, and a human merges. The full rules are in `CLAUDE.md`.

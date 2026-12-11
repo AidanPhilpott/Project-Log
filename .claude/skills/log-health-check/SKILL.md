@@ -16,6 +16,8 @@ Run every check, then report. **Don't change files during the check.** Propose f
 
 If the companion app's `project-log` CLI is installed, run `project-log check . --json` first and use its results for the mechanical checks (so Claude and the companion app agree), then do check 8 yourself. Otherwise run every check by hand.
 
+**Closed projects** (`State: closed YYYY-MM-DD` in the Status block): run only checks 5, 10, 12, 14 and 15, and judge 12 against the close-out files `log-closeout` writes (project summary; asset register and case-study leads if the project was bagged). Report the verdict as **Closed**, with any gaps under it. Skip the cadence, gap, overdue-action and freshness checks: the work has stopped.
+
 **Effective dates:** wherever `plan.md` has both a Planned and a Revised value, use Revised if it's filled in, otherwise Planned.
 
 ## Checks
@@ -30,7 +32,7 @@ If the companion app's `project-log` CLI is installed, run `project-log check . 
 | 6 | **Meeting gaps** | Gaps between meeting dates vs the `Meetings` rhythm in the Status block | A gap more than twice the usual interval while work is ongoing. Ask: no meetings, or no notes? |
 | 7 | **Overdue actions** | Actions tables in meeting notes | Past due and not marked done, especially those owned by someone with an Until date in `people.md` |
 | 8 | **Decisions drift** | Recent meeting notes' Decisions sections against `decisions/README.md` | Decisions that change scope, timeline or a convention but have no record |
-| 9 | **Plan freshness** | `context/plan.md` milestones | Milestones past their effective date with no status. End date passed with no close-out activity. |
+| 9 | **Plan freshness** | `context/plan.md` milestones | Milestones past their effective date with no status. End date passed with no close-out activity → offer `log-closeout`. |
 | 10 | **Placeholders and TBDs** | Search for `[Capitalised placeholders]` (ignoring markdown links) and for `TBD` | **Must fix:** placeholders in `CLAUDE.md`, `README.md`, `project-overview`, `people`, `plan` or `risks-and-assumptions` (setup should have filled these; the caution is top priority), and any `TBD` with no matching row in `open-questions.md`. A `TBD` in a date field disables the date checks above, so say so. **Informational:** placeholders in other context files. Report them as "not started yet", one line each, not as faults. |
 | 11 | **Glossary backlog** | "Heard but not yet defined" in `context/glossary.md` | Items more than 2 weeks old |
 | 12 | **Close-out readiness** | Today vs the effective end date | Within 2 weeks of the end with no retrospective, deliverables index or scope-freeze decision started. Judge by files that exist, not by checkboxes. |
@@ -40,7 +42,7 @@ If the companion app's `project-log` CLI is installed, run `project-log check . 
 
 ## Report format
 
-Lead with a one-line verdict: **Healthy**, **Drifting**, or **Stalled**. Then list the issues with the most serious first:
+Lead with a one-line verdict: **Healthy**, **Drifting**, **Stalled**, or **Closed**. Then list the issues with the most serious first:
 
 ```
 🔴 Must fix:   [issue]: [evidence: file, date] → [proposed fix]

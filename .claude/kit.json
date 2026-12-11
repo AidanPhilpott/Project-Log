@@ -1,6 +1,6 @@
 {
   "kit": "Project Log",
-  "version": "3.1.0",
+  "version": "3.2.0",
   "format": "v3",
   "source": "https://github.com/AidanPhilpott/Project-Log",
   "modules": {
@@ -32,15 +32,16 @@
   },
   "files": {
     ".claude/skills/experiment-capture/SKILL.md": "eb46b3db6bd545ba",
-    ".claude/skills/log-health-check/SKILL.md": "c0e6717b4a0fa8d8",
-    ".claude/skills/log-intake/SKILL.md": "3f76a9794da9f1e7",
+    ".claude/skills/log-closeout/SKILL.md": "9ae63b5ca31898f2",
+    ".claude/skills/log-health-check/SKILL.md": "550ed18240b9fc84",
+    ".claude/skills/log-intake/SKILL.md": "3c284a0343dec8b8",
     ".claude/skills/log-migrate/SKILL.md": "deb78f18a242ce89",
     ".claude/skills/log-migrate/helpers/conformance.py": "6c8e45d65955911a",
     ".claude/skills/log-migrate/helpers/log_migrate_v3.py": "6417f44d14d937fb",
-    ".claude/skills/log-setup/SKILL.md": "d4a20cf94eeee31c",
+    ".claude/skills/log-setup/SKILL.md": "cf0be142be397050",
     ".claude/skills/log-upgrade/SKILL.md": "286f5601d73efdba",
     ".claude/skills/log-upgrade/helpers/kit_upgrade.py": "7acb4ca80c6ac929",
-    ".claude/skills/log-weekly-summary/SKILL.md": "89a31cf4054580b0",
+    ".claude/skills/log-weekly-summary/SKILL.md": "c5a339babeaa9181",
     ".claude/skills/research-1-interview-analysis/SKILL.md": "3ec0bb74174a0fdb",
     ".claude/skills/research-1-interview-analysis/template.md": "1619d9e3158e2e41",
     ".claude/skills/research-2-cross-interview-synthesis/SKILL.md": "9b2f1ac901ff46d9",
@@ -49,18 +50,21 @@
     ".claude/skills/research-4-design-activation-brief/SKILL.md": "7ab7dcf352890185",
     ".claude/skills/research-5-client-readout/SKILL.md": "73f59bc0c5ebefce",
     ".gitignore": "b49a2fd93fe839ab",
-    "CLAUDE.md": "0984f78b79dbc05b",
+    "CLAUDE.md": "8d04febf36f7b842",
     "_raw/README.md": "c14e6b9e0c286222",
-    "_templates/README.md": "5c0941d496b37fe2",
+    "_templates/README.md": "01261eb0291258d5",
+    "_templates/asset-register.md": "20917266f0cd6635",
+    "_templates/case-study-leads.md": "d8b74d014149a93a",
     "_templates/decision.md": "d7bfa55be29411e2",
     "_templates/deliverables-index.md": "0bbe138de9dd79fc",
     "_templates/experiment.md": "bff4ebbbae4cf3ea",
     "_templates/feedback-and-outcomes.md": "b6f5ee7aa852e549",
     "_templates/meeting.md": "d69d8fc6fa787d19",
+    "_templates/project-summary.md": "2c8ea081c339bb5c",
     "_templates/retrospective.md": "b4d7b5c94c47eb4c",
     "_templates/weekly-summary.md": "73f52eafa3b957b2",
-    "closeout/CHECKLIST.md": "c38a754e9cb61128",
-    "closeout/README.md": "6dde8f105a0d893e",
+    "closeout/CHECKLIST.md": "4c15eaf9df3cc2fe",
+    "closeout/README.md": "c46ae519c46468d0",
     "context/current-state.md": "7870c056e69d3f9b",
     "context/domain-primer.md": "c500cdce604b2216",
     "context/future-state.md": "12af7924b1ba0bf3",
@@ -84,12 +88,14 @@
     ],
     ".claude/skills/log-health-check/SKILL.md": [
       "62f84e127a806d7b",
-      "6de4da539358b50c"
+      "6de4da539358b50c",
+      "c0e6717b4a0fa8d8"
     ],
     ".claude/skills/log-intake/SKILL.md": [
       "17eb1f87a5f5ebda",
       "2b28dcfd9e9c35ce",
-      "2cb7a7381b59be82"
+      "2cb7a7381b59be82",
+      "3f76a9794da9f1e7"
     ],
     ".claude/skills/log-migrate/SKILL.md": [
       "0048d8e9d841fce6",
@@ -102,11 +108,13 @@
       "3cc39da36f16cbdd",
       "b72193797f5f7164",
       "b93b15fc44e639c6",
+      "d4a20cf94eeee31c",
       "e5deec93cc2e1e5d"
     ],
     ".claude/skills/log-weekly-summary/SKILL.md": [
       "2adf9563a8a1ebbb",
-      "2e153073f27f5575"
+      "2e153073f27f5575",
+      "89a31cf4054580b0"
     ],
     ".claude/skills/pos-health-check/SKILL.md": [
       "62f84e127a806d7b",
@@ -140,6 +148,9 @@
     ".claude/skills/research-5-client-readout/SKILL.md": [
       "d92d45318b67f17c"
     ],
+    "CLAUDE.md": [
+      "0984f78b79dbc05b"
+    ],
     "SETUP.md": [
       "836baca19d45422a"
     ],
@@ -151,7 +162,8 @@
     ],
     "_templates/README.md": [
       "140a7799a05f66bc",
-      "19707d9e870cc5f0"
+      "19707d9e870cc5f0",
+      "5c0941d496b37fe2"
     ],
     "_templates/decision.md": [
       "b56f7d314897d4c7"
@@ -165,13 +177,15 @@
     ],
     "closeout/CHECKLIST.md": [
       "0bddb7ffcd873edf",
-      "86f0e11aade6ec5e"
+      "86f0e11aade6ec5e",
+      "c38a754e9cb61128"
     ],
     "closeout/CLOSEOUT-CHECKLIST.md": [
       "8b38ace1d33f51ac"
     ],
     "closeout/README.md": [
-      "0a7c3f5ed3772821"
+      "0a7c3f5ed3772821",
+      "6dde8f105a0d893e"
     ],
     "closeout/deliverables-index-template.md": [
       "0bbe138de9dd79fc"
@@ -270,5 +284,5 @@
       "f404f682cf7de021"
     ]
   },
-  "built": "2026-12-04"
+  "built": "2026-12-11"
 }

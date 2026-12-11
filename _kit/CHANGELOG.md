@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.2.0 (2026-12-11): closing and bagging projects
+
+Finished projects kept reading as live: the Status block still pointed at past dates, and the session check kept flagging overdue summaries. There was also no help with "project bagging": keeping what's worth keeping for case studies and the studio's records.
+
+- **New `log-closeout` skill** with four optional parts: **A** a project summary for future reference; **B** an asset register (the "bag"): every asset worth keeping, its rights under the agreement, the archived copy, and export and deletion deadlines; **C** case-study leads: three to five candidate stories ranked by what the studio is looking for, each with linked evidence, illustrating assets and what's missing; **D** closing the project. It checks the agreement first (keeping copies, case-study rights, deletion duties) and runs B and C in their most cautious form when that's unknown. It never copies or deletes client files itself.
+- **New templates:** `project-summary.md`, `asset-register.md`, `case-study-leads.md`.
+- **`State: active | closed YYYY-MM-DD` in the Status block.** When closed, the session-start drift check and weekly summaries stop, intake asks before filing new material, and the health check reports **Closed** with only close-out gaps. The key is additive: v3 format readers ignore it, and `log-upgrade` adds it when it merges `CLAUDE.md`.
+- `closeout/README.md`, `CHECKLIST.md`, the routing table, the Events table and both READMEs point at the new skill.
+
+
 ## 3.1.0 (2026-12-04): upgrades for existing projects
 
 Releases now have a version number (`3.1.0`) alongside the file format (`Kit: v3`). The format only changes when content has to be migrated; releases can change skills and templates any time.

@@ -104,6 +104,7 @@ If you're using git, it also lists unmerged `log-*` branches and open PRs so you
 | The end date or scope changes **and is agreed** | Claude runs the timeline/scope steps in `closeout/CHECKLIST.md`. Only **floated**? It becomes an open question and the plan isn't touched. |
 | Someone joins or leaves | Tell Claude. Their row gets Since/Until dates and their open items are reassigned. |
 | The final two weeks begin | Work through `closeout/CHECKLIST.md`. Documentation goes **up** at the end, not down. |
+| The work has stopped | "Close out the project" (or "bag this project"). You get a project summary, an asset register checked against the agreement, case-study leads, and the project marked closed so it stops reading as live. Pick any of the four. |
 
 ### Rules worth knowing
 
@@ -132,6 +133,7 @@ They live in `.claude/skills/<name>/SKILL.md`, where Claude Code and Cowork find
 | `log-intake` | Any new material: transcripts, notes, decks, PDFs, Word docs, spreadsheets | "File this meeting" · "Add this to the project" · "Process what's in `_raw/`" | A combined update plan, then the meeting note + log row, context updates, decisions, open questions, and every conflict flagged. Multiple docs are processed oldest first. Research interviews are routed to `research/interviews/`. |
 | `log-weekly-summary` | End of a reporting period | "Weekly update" · "Client update" · "Steering report" · "Sprint summary" | One summary per audience from that period's meetings, decisions, question changes and overdue actions. Missed periods are caught up as labelled reconstructions. |
 | `log-health-check` | Something feels stale, the Status check flags it, or before a status meeting | "Health check" · "What's stale?" · "Is the folder up to date?" | A read-only drift report (stale questions, missing summaries, unlogged meetings, overdue actions, plan vs reality, hidden TBDs, unmerged branches, close-out readiness) with proposed fixes. It never fixes silently. |
+| `log-closeout` | The work has stopped, or it's time for project bagging | "Close out the project" · "Bag this project" · "Find case-study angles" | Any of: a project summary for future reference; an asset register (rights per the agreement, archived copies, export and deletion deadlines); ranked case-study leads with evidence and illustrating assets; and the project marked `State: closed`, after which drift checks and weekly summaries stop. |
 | `log-upgrade` | A newer kit is out, or the project still uses `pos-*` skill names | "Upgrade the kit" · "Are we on the latest Project Log?" | A plan of what will change, then untouched kit files replaced, old names renamed, `CLAUDE.md` merged with you, and any edited kit file shown as a diff to decide on. Hands off to `log-migrate` if the format is behind. |
 | `log-migrate` | `log-upgrade` finds the format is behind (v1/v2 → v3) | "Migrate this project to v3" | The project converted to the current format, on a copy first, with a conformance report and a count of anything that couldn't be carried across. |
 
@@ -169,7 +171,7 @@ The research pipeline runs `interviews/ → analysis/ → synthesis/ → outputs
 ├── decisions/           ← decision records + index
 ├── meetings/            ← one file per meeting + meeting-log.md
 ├── weekly-summaries/    ← status updates, per audience
-├── closeout/            ← how the project ends (present from day one)
+├── closeout/            ← how the project ends (present from day one); summary, asset register, case-study leads at close
 ├── research/            ← optional: interviews + synthesis pipeline
 ├── design/              ← optional: reviews, prototypes
 ├── experiments/         ← optional: workflow/tooling experiments
