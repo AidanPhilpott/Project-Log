@@ -1,5 +1,16 @@
 # Changelog
 
+## 3.1.0 (2026-12-04): upgrades for existing projects
+
+Releases now have a version number (`3.1.0`) alongside the file format (`Kit: v3`). The format only changes when content has to be migrated; releases can change skills and templates any time.
+
+- **New `log-upgrade` skill.** Brings an existing project up to the latest release: fetches the kit from GitHub, replaces kit files the project hasn't edited, renames `pos-*` skills to `log-*`, proposes missing `.gitignore` lines, merges the kit's `CLAUDE.md` changes with the user, and shows edited kit files as diffs to decide on. If the format is behind, it hands off to `log-migrate`. Tested on copies of v1, v2 and v3 kits and two live projects.
+- **`.claude/kit.json`**: the release number, the kit source, the optional modules, and a fingerprint of every file in this and every earlier release (v1 onwards). That's how an untouched copy is told apart from an edited one. `kit_upgrade.py build` refreshes it at release time.
+- **Setup no longer edits skill files.** The PR command, host and protected branch now live in `CLAUDE.md`'s Git section, and `log-intake` reads them from there; non-git projects just lose that section. Kit files stay identical to the release, so upgrades can replace them safely.
+- **`log-migrate` is for format changes only**; "upgrade" phrasings go to `log-upgrade`.
+- README: a "Keeping projects up to date" section and release steps under "Maintaining the kit".
+
+
 ## v2 → v3 (2026-11-19): a stricter, machine-readable format
 
 v3 keeps everything in v2 and makes the files reliably machine-readable, so health checks, migration scripts and any companion app can parse them without guessing. The app itself lives in its own repo; this kit is the format it reads.
