@@ -88,6 +88,7 @@ Each fact lives in **one** file. Everywhere else links to it rather than restati
 | A timeline or scope change is only **floated** | Don't touch the plan. Log it in `open-questions.md` with Area `End date` or `Scope change` (see `log-intake`). |
 | Someone joins or leaves the team | Update `people.md` (Since/Until, replaced by). Reassign their open questions and unfinished actions, and say which ones you moved. |
 | The reporting period ends | Offer to run `log-weekly-summary`. |
+| Weekly, or a scheduled task runs `/log-cleanup` | Run `log-cleanup`: safe fixes in a PR, everything else listed for a person. |
 | The Status check above flags something | Offer `log-health-check`. Say so directly if meetings or summaries have stopped while work continues. That drift is this system's most common failure. |
 | The final two weeks begin | Work through `closeout/CHECKLIST.md`. Documentation goes **up** at the end, not down. |
 | The work has stopped, or someone asks to bag the project | Run `log-closeout`: summary, asset register, case-study leads, and marking the project closed. |

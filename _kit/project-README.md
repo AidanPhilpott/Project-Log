@@ -21,6 +21,7 @@
 ├── experiments/         ← optional: workflow/tooling experiments
 ├── _templates/          ← blank templates; copy, never edit in place
 ├── _raw/                ← local-only originals (git-ignored)
+├── .github/workflows/   ← weekly health check issue, optional Claude cleanup (GitHub only)
 └── .claude/skills/      ← the skills that run this system (hidden folder)
 ```
 
@@ -41,6 +42,7 @@ Open the folder in Claude (Claude Code or Cowork) and talk normally. Claude read
 | File a transcript, deck, doc or notes | "Add this meeting to the project" (or drop it in `_raw/`) | `log-intake` |
 | Send a status update | "Draft this week's client update" | `log-weekly-summary` |
 | Check nothing has gone stale | "Health check" / "What's out of date?" | `log-health-check` |
+| Keep it tidy every week | "Set up a weekly cleanup" (opens a PR with safe fixes; you merge) | `log-cleanup` |
 | Write up a workflow or AI experiment | "Log an experiment" | `experiment-capture` |
 | Analyse research interviews | "Analyse this interview", then "synthesize interviews" | `research-1` … `research-5` |
 | Close the project, or bag it for case studies | "Close out the project" · "Bag this project" | `log-closeout` |

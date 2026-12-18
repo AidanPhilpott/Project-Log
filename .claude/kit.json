@@ -1,6 +1,6 @@
 {
   "kit": "Project Log",
-  "version": "3.2.0",
+  "version": "3.3.0",
   "format": "v3",
   "source": "https://github.com/AidanPhilpott/Project-Log",
   "modules": {
@@ -32,15 +32,18 @@
   },
   "files": {
     ".claude/skills/experiment-capture/SKILL.md": "eb46b3db6bd545ba",
+    ".claude/skills/log-cleanup/SKILL.md": "3e7031c5ef529c3f",
+    ".claude/skills/log-cleanup/helpers/log_fix.py": "83cd48d415e21506",
     ".claude/skills/log-closeout/SKILL.md": "9ae63b5ca31898f2",
-    ".claude/skills/log-health-check/SKILL.md": "550ed18240b9fc84",
+    ".claude/skills/log-health-check/SKILL.md": "c77a10d2cb348114",
+    ".claude/skills/log-health-check/helpers/log_check.py": "6e737c4c2ea47db9",
     ".claude/skills/log-intake/SKILL.md": "3c284a0343dec8b8",
     ".claude/skills/log-migrate/SKILL.md": "deb78f18a242ce89",
-    ".claude/skills/log-migrate/helpers/conformance.py": "6c8e45d65955911a",
+    ".claude/skills/log-migrate/helpers/conformance.py": "6ca1f144c739f128",
     ".claude/skills/log-migrate/helpers/log_migrate_v3.py": "6417f44d14d937fb",
-    ".claude/skills/log-setup/SKILL.md": "cf0be142be397050",
-    ".claude/skills/log-upgrade/SKILL.md": "286f5601d73efdba",
-    ".claude/skills/log-upgrade/helpers/kit_upgrade.py": "7acb4ca80c6ac929",
+    ".claude/skills/log-setup/SKILL.md": "957d82dcb8b3b2b2",
+    ".claude/skills/log-upgrade/SKILL.md": "911a9e8aa7857046",
+    ".claude/skills/log-upgrade/helpers/kit_upgrade.py": "23108f892f061814",
     ".claude/skills/log-weekly-summary/SKILL.md": "c5a339babeaa9181",
     ".claude/skills/research-1-interview-analysis/SKILL.md": "3ec0bb74174a0fdb",
     ".claude/skills/research-1-interview-analysis/template.md": "1619d9e3158e2e41",
@@ -49,8 +52,10 @@
     ".claude/skills/research-3-higher-order-synthesis/template.md": "290222e23077832b",
     ".claude/skills/research-4-design-activation-brief/SKILL.md": "7ab7dcf352890185",
     ".claude/skills/research-5-client-readout/SKILL.md": "73f59bc0c5ebefce",
+    ".github/workflows/log-check.yml": "6f8d9d83b5c82827",
+    ".github/workflows/log-cleanup.yml": "315608cb13b562a4",
     ".gitignore": "b49a2fd93fe839ab",
-    "CLAUDE.md": "8d04febf36f7b842",
+    "CLAUDE.md": "5e0d1ed90434d537",
     "_raw/README.md": "c14e6b9e0c286222",
     "_templates/README.md": "01261eb0291258d5",
     "_templates/asset-register.md": "20917266f0cd6635",
@@ -87,6 +92,7 @@
       "654677bde29b57e3"
     ],
     ".claude/skills/log-health-check/SKILL.md": [
+      "550ed18240b9fc84",
       "62f84e127a806d7b",
       "6de4da539358b50c",
       "c0e6717b4a0fa8d8"
@@ -101,6 +107,9 @@
       "0048d8e9d841fce6",
       "5d42a4364e712d50"
     ],
+    ".claude/skills/log-migrate/helpers/conformance.py": [
+      "6c8e45d65955911a"
+    ],
     ".claude/skills/log-migrate/helpers/log_migrate_v3.py": [
       "051b66824dfb4a62"
     ],
@@ -108,8 +117,15 @@
       "3cc39da36f16cbdd",
       "b72193797f5f7164",
       "b93b15fc44e639c6",
+      "cf0be142be397050",
       "d4a20cf94eeee31c",
       "e5deec93cc2e1e5d"
+    ],
+    ".claude/skills/log-upgrade/SKILL.md": [
+      "286f5601d73efdba"
+    ],
+    ".claude/skills/log-upgrade/helpers/kit_upgrade.py": [
+      "7acb4ca80c6ac929"
     ],
     ".claude/skills/log-weekly-summary/SKILL.md": [
       "2adf9563a8a1ebbb",
@@ -149,7 +165,8 @@
       "d92d45318b67f17c"
     ],
     "CLAUDE.md": [
-      "0984f78b79dbc05b"
+      "0984f78b79dbc05b",
+      "8d04febf36f7b842"
     ],
     "SETUP.md": [
       "836baca19d45422a"
@@ -284,5 +301,5 @@
       "f404f682cf7de021"
     ]
   },
-  "built": "2026-12-11"
+  "built": "2026-12-18"
 }

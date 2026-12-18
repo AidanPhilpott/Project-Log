@@ -1,5 +1,25 @@
 # Changelog
 
+## 3.3.0 (2026-12-18): keeping the log clean on a schedule
+
+The health check only ran when someone remembered to ask, and it was all by hand: two Claude runs on the same folder could count differently, and nothing ran between sessions. Drift (unlogged meetings, a Status block a week behind, questions asked once and forgotten) built up quietly.
+
+- **New `log-cleanup` skill.** The health check on a schedule: Claude applies only the safe, mechanical fixes on a branch and opens one PR that lists everything needing a person. Never merges, deletes or rewrites records. Interactive (`/log-cleanup`) or unattended (`/log-cleanup unattended`, for scheduled runs). Updates an open cleanup PR instead of stacking a second.
+- **`log_check.py`** (log-health-check helper): every check except 8 (decisions drift) as standard-library Python, with `--json` and exit codes. The skill, the cleanup and CI all use it, so they agree.
+- **`log_fix.py`** (log-cleanup helper): the safe fixes, each derived only from files already in the folder: Status block dates, meeting-log rows for unlogged notes, year-first date cells. Never guesses day-first vs month-first dates.
+- **`.github/workflows/log-check.yml`**: free weekly check (Mondays 06:17 UTC, off the hour because GitHub delays top-of-hour runs) that keeps one "Project Log health" issue current and closes it when everything passes. In the kit repo it runs the kit tests instead.
+- **`.github/workflows/log-cleanup.yml`**: the same cleanup via `anthropics/claude-code-action@v1`, off until a repository variable and secret are set. A Claude Code scheduled task (`/schedule`) is the simpler alternative.
+- **Kit tests** in `_kit/tests/`: build a sample project, plant one problem per check and per fix, and confirm `kit.json` is current. CI runs them on every PR.
+- **Fixes found while auditing 3.2.0:**
+  - `conformance.py` always exited 0, so nothing could gate on it. It now exits 1 on violations and 2 on a non-project folder, and can be imported.
+  - A freshly set-up project failed conformance: the kit's example rows in `open-questions.md` were flagged (placeholder dates, and `Q-000` counted as a duplicate ID). Placeholder rows are now skipped.
+  - Unterminated frontmatter crashed `conformance.py`; it now counts as "no frontmatter".
+  - Trailing `# comments` from the templates' frontmatter (`audience: internal  # must match…`) were read as part of the value.
+  - An extra Actions column after Done failed conformance, though `_templates/README.md` allows extra columns at the end.
+  - Open-question rows with no `Q-nnn` ID weren't flagged.
+  - Opening the kit repo in Claude triggered `log-setup` on the kit itself. Setup now recognises the kit's own repository and stops unless told otherwise.
+- `log-setup` keeps `.github/` on GitHub (deletes it elsewhere) and offers to schedule the cleanup. `kit_upgrade.py` treats the two workflows as kit-owned, so upgrades replace them.
+
 ## 3.2.0 (2026-12-11): closing and bagging projects
 
 Finished projects kept reading as live: the Status block still pointed at past dates, and the session check kept flagging overdue summaries. There was also no help with "project bagging": keeping what's worth keeping for case studies and the studio's records.

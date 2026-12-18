@@ -1,0 +1,50 @@
+# Project Log cleanup with Claude: runs the log-cleanup skill every week. Claude applies
+# only the safe, mechanical fixes on a branch, opens a pull request with the full report,
+# and lists everything that needs a person. It never merges and never deletes files.
+#
+# OFF until you turn it on. To turn it on:
+#   1. Install the Claude GitHub App on this repository: https://github.com/apps/claude
+#   2. Add a repository secret: CLAUDE_CODE_OAUTH_TOKEN (run `claude setup-token`) or
+#      ANTHROPIC_API_KEY (Claude Console). Then edit the matching line below if needed.
+#   3. Add a repository variable LOG_CLEANUP_ENABLED = true
+#      (Settings > Secrets and variables > Actions > Variables).
+# Or skip this file and schedule the same run as a Claude Code scheduled task instead
+# (see .claude/skills/log-cleanup/SKILL.md, "Run it on a schedule").
+#
+# Part of the Project Log kit: log-upgrade replaces it with newer versions.
+name: Project Log cleanup (Claude)
+
+on:
+  schedule:
+    - cron: "41 6 * * 1"   # Mondays 06:41 UTC, after the free health check at 06:17
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  id-token: write
+
+concurrency:
+  group: log-cleanup
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    if: vars.LOG_CLEANUP_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: anthropics/claude-code-action@v1
+        env:
+          GH_TOKEN: ${{ github.token }}   # for `gh pr create` / `gh issue` inside the run
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          # anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: "/log-cleanup unattended"
+          claude_args: |
+            --max-turns 60
+            --allowedTools "Read,Edit,Write,Glob,Grep,Bash(git:*),Bash(gh:*),Bash(python3:*)"

@@ -12,6 +12,10 @@ description: >-
 
 Turn the `[bracketed placeholders]` into a configured project in one focused conversation, not twenty questions spread over two weeks. The interview *is* the permission to write files: don't ask before each write, and show the result at the end.
 
+## Before anything: is this the kit itself?
+
+If `_kit/CHANGELOG.md` exists **and** `git remote get-url origin` matches `source` in `.claude/kit.json`, this folder is the Project Log kit's own repository, not a project. Setup would turn the kit into a project. Say so and stop unless the user confirms they really want this copy set up as a project (they usually wanted a fresh copy: see "Start a new project" in `README.md`). Don't rename the marker either way.
+
 ## Step 0: Start from documents if there are any
 
 Ask once: *"Do you have a brief, SOW, proposal or kickoff deck I can read first? I'll pull what I can from it and only ask about the gaps."* If yes, read it (or look in `_raw/`), pre-fill answers, and **only ask what's still missing** in the beats below. Confirm anything you inferred instead of asking it fresh.
@@ -61,6 +65,8 @@ Each one comes from a real post-mortem. Don't skip them, even if the user is eag
 5. **Git:**
    - If git was chosen: confirm the repo, or offer `git init`. In the Git section of `CLAUDE.md`, fill in the host, the exact PR command (`gh pr create`, `az repos pr create`, `glab mr create`) and note whether the branch is protected.
    - If no git: delete the "Git" section from `CLAUDE.md`. Skills check for it, so leave the skills alone.
+   - **`.github/workflows/`** holds the weekly health check (`log-check.yml`, free) and the opt-in Claude cleanup (`log-cleanup.yml`, off until configured). Keep both on GitHub. On any other host, or with no git, delete `.github/`.
+   - Ask once: *"Want the log tidied automatically every week? I can schedule a cleanup that opens a PR with the safe fixes."* If yes, follow "Run it on a schedule" in `.claude/skills/log-cleanup/SKILL.md` once the first commit is pushed.
    - **Never edit files in `.claude/skills/` or `_templates/` during setup** (pruning whole modules is fine). They're kit files: `log-upgrade` replaces them with newer versions, and an edited copy can't be upgraded automatically. Project-specific settings go in `CLAUDE.md`.
 6. **Clean up:** delete `.log-setup-pending` (or `.log-setup-skipped`) and the `_kit/` folder.
 7. **Verify:** search `CLAUDE.md`, `README.md` and the four filled context files for leftover `[placeholders]` (ignore markdown links). Replace each with a real answer or `TBD: ask <person>`. **Every `TBD` also gets a row in `open-questions.md`** (owner = that person), so the health check can see it. Related TBDs can share one row (e.g. "Acme contact details"). Delete example table rows once real rows are in. `>` guidance notes stay.

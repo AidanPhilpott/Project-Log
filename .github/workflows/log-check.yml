@@ -1,0 +1,79 @@
+# Project Log health check: runs the mechanical checks from log-health-check every week
+# and keeps one GitHub issue ("Project Log health") up to date with the result.
+# Free: no Claude, no secrets, standard library Python only. Read-only on the files.
+#
+# In the kit repository itself (where _kit/ exists) it runs the kit's own tests instead.
+# Part of the Project Log kit: log-upgrade replaces it with newer versions, so put
+# changes you want to keep in a separate workflow file.
+name: Project Log health
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"   # Mondays 06:17 UTC. Off the hour on purpose: GitHub delays top-of-hour runs.
+  workflow_dispatch:
+  pull_request:
+    paths: ["**.md", ".claude/**", ".github/workflows/log-check.yml", "_kit/**"]
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: log-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0   # check 13 looks at unmerged log-* branches
+
+      - name: Kit tests (kit repository only)
+        if: hashFiles('_kit/tests/test_checks.py') != ''
+        run: python3 -m unittest discover -s _kit/tests -v
+
+      - name: Health check
+        id: check
+        if: hashFiles('_kit/tests/test_checks.py') == ''
+        shell: bash
+        run: |
+          set +e
+          python3 -I .claude/skills/log-health-check/helpers/log_check.py . --fail-on must > report.md
+          code=$?
+          set -e
+          cat report.md
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          # 2 = setup hasn't run yet; nothing to report.
+          if [ "$code" = 2 ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Update the "Project Log health" issue
+        if: github.event_name != 'pull_request' && steps.check.outputs.skip != 'true' && hashFiles('_kit/tests/test_checks.py') == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CODE: ${{ steps.check.outputs.code }}
+        shell: bash
+        run: |
+          title="Project Log health"
+          number=$(gh issue list --state open --search "\"$title\" in:title" --json number,title \
+                   --jq ".[] | select(.title == \"$title\") | .number" | head -n1)
+          {
+            echo "_Weekly mechanical check, $(date -u +%F). Run \`log-cleanup\` in Claude to fix what can be fixed safely and get proposals for the rest._"
+            echo
+            cat report.md
+            echo
+            echo "[Workflow run]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)"
+          } > body.md
+          if grep -q '^\*\*Healthy\*\*' report.md; then
+            if [ -n "$number" ]; then
+              gh issue comment "$number" --body-file body.md
+              gh issue close "$number" --reason completed
+            fi
+          elif [ -n "$number" ]; then
+            gh issue edit "$number" --body-file body.md
+          else
+            gh issue create --title "$title" --body-file body.md
+          fi
