@@ -49,7 +49,7 @@ The plan reports the release and format, then one group per action:
 
 | Action | Meaning |
 |---|---|
-| `add` | Kit or starting file missing from the project |
+| `add` | Kit or starting file missing from the project. New in 3.3.0: `.github/workflows/log-check.yml` and `log-cleanup.yml`; on a project not hosted on GitHub, skip them (say why) |
 | `replace` | Untouched copy of an older release |
 | `rename` / `rename-marker` | Old `pos-*` name, untouched: becomes the `log-*` file |
 | `remove` | Untouched file the kit no longer ships, or an old name whose new file already exists |

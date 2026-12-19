@@ -1,0 +1,48 @@
+# Kit repository only: when a merge to the default branch changes the version in
+# .claude/kit.json, tag it (vX.Y.Z) and publish a GitHub release with that version's
+# CHANGELOG section. Projects' weekly check reads these tags to say when an upgrade is out.
+# log-setup deletes this file in projects, and log-upgrade never copies it.
+name: Kit release
+
+on:
+  push:
+    branches: [main]
+    paths: [".claude/kit.json"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Tag and release
+        if: hashFiles('_kit/CHANGELOG.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          python3 -m unittest discover -s _kit/tests
+          python3 -I .claude/skills/log-upgrade/helpers/kit_upgrade.py check .
+          version=$(python3 -c "import json; print(json.load(open('.claude/kit.json'))['version'])")
+          tag="v$version"
+          if git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
+            echo "$tag already exists; nothing to do."
+            exit 0
+          fi
+          # This version's section of the changelog: from its "## X.Y.Z" heading to the next "## ".
+          python3 - "$version" > notes.md <<'PY'
+          import re, sys
+          text = open("_kit/CHANGELOG.md").read()
+          m = re.search(rf"^## {re.escape(sys.argv[1])}\b.*?(?=^## |\Z)", text, re.M | re.S)
+          print(m.group(0) if m else f"Release {sys.argv[1]}. See _kit/CHANGELOG.md.")
+          PY
+          git tag "$tag" "$GITHUB_SHA"
+          git push origin "$tag"
+          gh release create "$tag" --title "Project Log $version" --notes-file notes.md --verify-tag

@@ -72,7 +72,7 @@ It then fills in `CLAUDE.md` (including the Status block), `README.md`, `context
 3. Fill `context/project-overview.md`, `people.md`, `plan.md` (set **Reporting runs until** = the end date) and `risks-and-assumptions.md` (including tool dependencies).
 4. Delete the optional modules you won't use (`research/`, `design/`, `experiments/`) and their skills in `.claude/skills/`.
 5. Read `closeout/CHECKLIST.md` now.
-6. Delete `.log-setup-pending` and `_kit/`.
+6. Delete `.log-setup-pending` and `_kit/`. Not on GitHub? Delete `.github/` too.
 
 ---
 
@@ -82,7 +82,7 @@ The rhythm is: **material in → intake → context stays current → summaries 
 
 ### What Claude does every session
 
-`CLAUDE.md` is loaded automatically. It's kept short on purpose and routes Claude to other files only when needed. Before your request, Claude compares the **Status block** with today's date and says so in one line if:
+`CLAUDE.md` is loaded automatically. It's kept short on purpose and routes Claude to other files only when needed. A SessionStart hook (`.claude/settings.json`) runs the mechanical checks before your first message and hands Claude anything that's drifted, which it mentions in one line. For example:
 
 - a summary is overdue for any audience
 - the last meeting note is older than twice the meeting rhythm
@@ -101,6 +101,7 @@ If you're using git, it also lists unmerged `log-*` branches and open PRs so you
 | Something is unknown or disputed | It goes in `context/open-questions.md` with an owner, raised date, status and what it blocks. Nowhere else. |
 | The reporting period ends | "Draft this week's update" (per audience: internal / client). |
 | Things feel out of date, or before a status meeting | "Health check". |
+| Every week, without anyone remembering | A scheduled `log-cleanup` opens a PR with the safe fixes and lists the rest; the free weekly workflow keeps a "Project Log health" issue current. See [Keeping the log clean](#keeping-the-log-clean). |
 | The end date or scope changes **and is agreed** | Claude runs the timeline/scope steps in `closeout/CHECKLIST.md`. Only **floated**? It becomes an open question and the plan isn't touched. |
 | Someone joins or leaves | Tell Claude. Their row gets Since/Until dates and their open items are reassigned. |
 | The final two weeks begin | Work through `closeout/CHECKLIST.md`. Documentation goes **up** at the end, not down. |
@@ -133,6 +134,7 @@ They live in `.claude/skills/<name>/SKILL.md`, where Claude Code and Cowork find
 | `log-intake` | Any new material: transcripts, notes, decks, PDFs, Word docs, spreadsheets | "File this meeting" · "Add this to the project" · "Process what's in `_raw/`" | A combined update plan, then the meeting note + log row, context updates, decisions, open questions, and every conflict flagged. Multiple docs are processed oldest first. Research interviews are routed to `research/interviews/`. |
 | `log-weekly-summary` | End of a reporting period | "Weekly update" · "Client update" · "Steering report" · "Sprint summary" | One summary per audience from that period's meetings, decisions, question changes and overdue actions. Missed periods are caught up as labelled reconstructions. |
 | `log-health-check` | Something feels stale, the Status check flags it, or before a status meeting | "Health check" · "What's stale?" · "Is the folder up to date?" | A read-only drift report (stale questions, missing summaries, unlogged meetings, overdue actions, plan vs reality, hidden TBDs, unmerged branches, close-out readiness) with proposed fixes. It never fixes silently. |
+| `log-cleanup` | Every week (scheduled), or "tidy up" | "Clean up the log" · "Set up a weekly cleanup" | The health check plus the safe, mechanical fixes (Status block dates, missing meeting-log rows, date formats) on a branch, in one PR that lists everything else for a person. Never merges, never deletes. |
 | `log-closeout` | The work has stopped, or it's time for project bagging | "Close out the project" · "Bag this project" · "Find case-study angles" | Any of: a project summary for future reference; an asset register (rights per the agreement, archived copies, export and deletion deadlines); ranked case-study leads with evidence and illustrating assets; and the project marked `State: closed`, after which drift checks and weekly summaries stop. |
 | `log-upgrade` | A newer kit is out, or the project still uses `pos-*` skill names | "Upgrade the kit" · "Are we on the latest Project Log?" | A plan of what will change, then untouched kit files replaced, old names renamed, `CLAUDE.md` merged with you, and any edited kit file shown as a diff to decide on. Hands off to `log-migrate` if the format is behind. |
 | `log-migrate` | `log-upgrade` finds the format is behind (v1/v2 → v3) | "Migrate this project to v3" | The project converted to the current format, on a copy first, with a conformance report and a count of anything that couldn't be carried across. |
@@ -177,9 +179,11 @@ The research pipeline runs `interviews/ → analysis/ → synthesis/ → outputs
 ├── experiments/         ← optional: workflow/tooling experiments
 ├── _templates/          ← blank templates; copy, never edit in place
 ├── _raw/                ← local-only originals (git-ignored)
-├── _kit/                ← kit-only docs; deleted at setup
+├── _kit/                ← kit-only docs and tests; deleted at setup
+├── .github/workflows/   ← weekly health check (free) and opt-in Claude cleanup; GitHub only
 └── .claude/             ← hidden folder
     ├── skills/          ← the skills that run this system
+    ├── settings.json    ← SessionStart hook: the drift check before your first message
     └── kit.json         ← kit release + file fingerprints, used by log-upgrade
 ```
 
@@ -196,6 +200,20 @@ Need a module that isn't here (e.g. a `distilled/` folder)? See `_templates/READ
 - **Plan for the ending at the beginning.** Documentation usually stops 3–4 weeks before the work does, right in the middle of the handoff decisions.
 - **Meetings or summaries stopping while work continues** is this system's most common failure. The Status block and health check exist to catch it.
 
+## Keeping the log clean
+
+Drift is quiet: a meeting note that never got a log row, a Status block a week behind, a question asked once and forgotten. Three layers catch it, from free to fully automatic:
+
+| Layer | Cost | What happens | Turn it on |
+|---|---|---|---|
+| **Session check** | Free | Every Claude session compares the Status block with today and mentions anything overdue. | Built in. |
+| **Weekly health check** (`.github/workflows/log-check.yml`) | Free | Every Monday, GitHub runs the mechanical checks (`log_check.py`, standard-library Python) and keeps one **"Project Log health"** issue current, closing it when everything passes. No changes to files. | On by default for GitHub projects. |
+| **Weekly cleanup** (`log-cleanup` skill) | Your Claude plan or API key | Claude runs the full check, applies only the safe fixes on a branch, and opens one PR listing everything that needs a person. A person merges. | Say "set up a weekly cleanup", or `/schedule` → `Run /log-cleanup unattended in this repository`. Or turn on `.github/workflows/log-cleanup.yml`. |
+
+Safe fixes are the ones derived entirely from files already in the folder: Status block dates, meeting-log rows for unlogged notes, year-first date formats. Anything needing judgement (writing a missed summary, closing a question, merging a sync-conflict copy, a decision with no record) goes in the PR description instead.
+
+GitHub disables scheduled workflows in **public** repos after 60 days without activity, and can start them hours late; a Claude scheduled task stops after 72 hours with an expired GitHub connection. If the weekly issue or PR stops appearing, check the schedule before assuming all is well.
+
 ## Keeping projects up to date
 
 A project made from this template is a copy: later changes here don't reach it on their own. To bring one up to date, open it in Claude and say **"upgrade the kit"**. `log-upgrade` fetches the latest release from this repo and:
@@ -210,7 +228,7 @@ A project made from this template is a copy: later changes here don't reach it o
 
 ## Maintaining the kit
 
-Change the kit in this repo, on a branch, via PR. Opening this repo in Claude will trigger the setup interview (the marker is part of the kit); say "skip setup" for the session, and don't commit the renamed marker.
+Change the kit in this repo, on a branch, via PR. The setup marker is part of the kit, but `log-setup` recognises this repository (its `origin` matches `source` in `.claude/kit.json`) and won't set it up as a project unless you insist. If an older session renamed the marker, don't commit that.
 
 **Releasing a version:**
 
@@ -222,5 +240,9 @@ Change the kit in this repo, on a branch, via PR. Opening this repo in Claude wi
    python3 -I .claude/skills/log-upgrade/helpers/kit_upgrade.py check .
    ```
    Run `build` last, after every other change; `check` fails if anything changed since. Projects upgraded from a stale manifest would see the changed files as edited.
-4. Commit in the same PR. After it's merged, tag it: `git tag v3.1.0 && git push --tags`.
+4. Run the kit tests (they build a sample project, plant one problem per check, and confirm the manifest is current; CI runs them on every PR). The same sample project is the shared fixture for the companion app: `python3 _kit/tests/fixture.py <dest>` builds it, and `project-log check` should report it **Healthy** and agree with `log_check.py` on each planted problem.
+   ```bash
+   python3 -m unittest discover -s _kit/tests
+   ```
+5. Commit in the same PR. When it's merged, `.github/workflows/kit-release.yml` sees the new version, re-runs the tests, tags `vX.Y.Z` and publishes a GitHub release with that version's changelog section. Projects' weekly health check reads those tags to say an upgrade is available.
 

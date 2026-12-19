@@ -14,7 +14,9 @@ description: >-
 
 Run every check, then report. **Don't change files during the check.** Propose fixes at the end and apply them only on a yes. You need today's date: take it from the environment, or ask.
 
-If the companion app's `project-log` CLI is installed, run `project-log check . --json` first and use its results for the mechanical checks (so Claude and the companion app agree), then do check 8 yourself. Otherwise run every check by hand.
+Run the mechanical checks with a tool first, so every run (yours, the companion app's, the weekly workflow's) agrees: the companion app's `project-log check . --json` if it's installed, otherwise this skill's helper, `python3 -I .claude/skills/log-health-check/helpers/log_check.py . --json`. The helper covers every check; for check 8 it only lists candidate decisions (keyword matches with no record citing that meeting), so confirm each and look for ones it missed. Sanity-read any finding that looks odd before reporting it. Without Python, run every check by hand.
+
+To have this run (and the safe fixes applied) every week without asking, use `log-cleanup`.
 
 **Closed projects** (`State: closed YYYY-MM-DD` in the Status block): run only checks 5, 10, 12, 14 and 15, and judge 12 against the close-out files `log-closeout` writes (project summary; asset register and case-study leads if the project was bagged). Report the verdict as **Closed**, with any gaps under it. Skip the cadence, gap, overdue-action and freshness checks: the work has stopped.
 
@@ -50,4 +52,4 @@ Lead with a one-line verdict: **Healthy**, **Drifting**, **Stalled**, or **Close
 🟢 Fine:       [checks that passed, one line]
 ```
 
-End by offering to apply the fixes, grouped into one go-ahead. Files that would need reconstructing (missed summaries, missing meeting notes) go through `log-weekly-summary` or `log-intake` and get labelled as reconstructions.
+End by offering to apply the fixes, grouped into one go-ahead. If the same drift keeps coming back, offer to schedule `log-cleanup`. Files that would need reconstructing (missed summaries, missing meeting notes) go through `log-weekly-summary` or `log-intake` and get labelled as reconstructions.
