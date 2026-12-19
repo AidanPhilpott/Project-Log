@@ -14,7 +14,7 @@ description: >-
 
 Run every check, then report. **Don't change files during the check.** Propose fixes at the end and apply them only on a yes. You need today's date: take it from the environment, or ask.
 
-Run the mechanical checks with a tool first, so every run (yours, the companion app's, the weekly workflow's) agrees: the companion app's `project-log check . --json` if it's installed, otherwise this skill's helper, `python3 -I .claude/skills/log-health-check/helpers/log_check.py . --json`. Both cover every check except 8; do check 8 yourself, and sanity-read any finding that looks odd before reporting it. Without Python, run every check by hand.
+Run the mechanical checks with a tool first, so every run (yours, the companion app's, the weekly workflow's) agrees: the companion app's `project-log check . --json` if it's installed, otherwise this skill's helper, `python3 -I .claude/skills/log-health-check/helpers/log_check.py . --json`. The helper covers every check; for check 8 it only lists candidate decisions (keyword matches with no record citing that meeting), so confirm each and look for ones it missed. Sanity-read any finding that looks odd before reporting it. Without Python, run every check by hand.
 
 To have this run (and the safe fixes applied) every week without asking, use `log-cleanup`.
 

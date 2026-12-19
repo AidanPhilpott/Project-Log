@@ -50,6 +50,24 @@ jobs:
           # 2 = setup hasn't run yet; nothing to report.
           if [ "$code" = 2 ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; fi
 
+      - name: Is a newer kit out?
+        if: steps.check.outputs.skip != 'true' && hashFiles('_kit/tests/test_checks.py') == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          # Compares this project's kit release with the kit repo's latest tag. Silent if the
+          # kit repo isn't reachable with this token (e.g. it's private to another account).
+          read -r src mine < <(python3 -c "import json; k=json.load(open('.claude/kit.json')); print(k.get('source','').split('github.com/')[-1].rstrip('/'), k.get('version',''))") || exit 0
+          [ -n "$src" ] && [ -n "$mine" ] || exit 0
+          latest=$(gh api "repos/$src/tags?per_page=100" --jq '.[].name' 2>/dev/null \
+                   | python3 -c "import sys,re; v=[tuple(map(int,m.groups())) for m in (re.fullmatch(r'v?(\d+)\.(\d+)\.(\d+)', l.strip()) for l in sys.stdin) if m]; print('.'.join(map(str,max(v))) if v else '')") || exit 0
+          [ -n "$latest" ] || exit 0
+          newer=$(python3 -c "import sys; t=lambda s: tuple(int(x) for x in s.split('.')); print(t(sys.argv[2]) > t(sys.argv[1]))" "$mine" "$latest")
+          if [ "$newer" = "True" ]; then
+            printf '\nKit %s is available (this project is on %s). Say "upgrade the kit" in Claude to run log-upgrade.\n' "$latest" "$mine" | tee -a report.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+
       - name: Update the "Project Log health" issue
         if: github.event_name != 'pull_request' && steps.check.outputs.skip != 'true' && hashFiles('_kit/tests/test_checks.py') == ''
         env:
@@ -67,7 +85,7 @@ jobs:
             echo
             echo "[Workflow run]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)"
           } > body.md
-          if grep -q '^\*\*Healthy\*\*' report.md; then
+          if grep -q '^\*\*Healthy\*\*' report.md && ! grep -q '^Kit .* is available' report.md; then
             if [ -n "$number" ]; then
               gh issue comment "$number" --body-file body.md
               gh issue close "$number" --reason completed

@@ -31,7 +31,7 @@ Run the mechanical checks:
 python3 -I .claude/skills/log-health-check/helpers/log_check.py . --json
 ```
 
-(If the companion `project-log` CLI is installed, `project-log check . --json` instead.) Then do **check 8** (decisions drift) yourself for meeting notes added since the last cleanup PR (or the last 30 days): Decisions sections that change scope, timeline or a convention with no record in `decisions/`. Only list them; writing a decision record is a judgement call.
+(If the companion `project-log` CLI is installed, `project-log check . --json` instead.) Then confirm **check 8** (decisions drift): the checker lists candidate Decisions bullets from the last 90 days that sound like a scope, timeline or convention change and have no record citing that meeting. Drop false alarms, add any it missed in notes since the last cleanup, and only list them; writing a decision record is a judgement call.
 
 ## 3. Safe fixes (the only changes this skill makes)
 

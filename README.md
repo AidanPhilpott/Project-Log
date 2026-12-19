@@ -82,7 +82,7 @@ The rhythm is: **material in → intake → context stays current → summaries 
 
 ### What Claude does every session
 
-`CLAUDE.md` is loaded automatically. It's kept short on purpose and routes Claude to other files only when needed. Before your request, Claude compares the **Status block** with today's date and says so in one line if:
+`CLAUDE.md` is loaded automatically. It's kept short on purpose and routes Claude to other files only when needed. A SessionStart hook (`.claude/settings.json`) runs the mechanical checks before your first message and hands Claude anything that's drifted, which it mentions in one line. For example:
 
 - a summary is overdue for any audience
 - the last meeting note is older than twice the meeting rhythm
@@ -183,6 +183,7 @@ The research pipeline runs `interviews/ → analysis/ → synthesis/ → outputs
 ├── .github/workflows/   ← weekly health check (free) and opt-in Claude cleanup; GitHub only
 └── .claude/             ← hidden folder
     ├── skills/          ← the skills that run this system
+    ├── settings.json    ← SessionStart hook: the drift check before your first message
     └── kit.json         ← kit release + file fingerprints, used by log-upgrade
 ```
 
@@ -239,9 +240,9 @@ Change the kit in this repo, on a branch, via PR. The setup marker is part of th
    python3 -I .claude/skills/log-upgrade/helpers/kit_upgrade.py check .
    ```
    Run `build` last, after every other change; `check` fails if anything changed since. Projects upgraded from a stale manifest would see the changed files as edited.
-4. Run the kit tests (they build a sample project, plant one problem per check, and confirm the manifest is current; CI runs them on every PR):
+4. Run the kit tests (they build a sample project, plant one problem per check, and confirm the manifest is current; CI runs them on every PR). The same sample project is the shared fixture for the companion app: `python3 _kit/tests/fixture.py <dest>` builds it, and `project-log check` should report it **Healthy** and agree with `log_check.py` on each planted problem.
    ```bash
    python3 -m unittest discover -s _kit/tests
    ```
-5. Commit in the same PR. After it's merged, tag it: `git tag v3.1.0 && git push --tags`.
+5. Commit in the same PR. When it's merged, `.github/workflows/kit-release.yml` sees the new version, re-runs the tests, tags `vX.Y.Z` and publishes a GitHub release with that version's changelog section. Projects' weekly health check reads those tags to say an upgrade is available.
 

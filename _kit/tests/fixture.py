@@ -150,3 +150,13 @@ def build(dest):
             Quiet week.
             """)
     return dest
+
+
+if __name__ == "__main__":
+    # `python3 _kit/tests/fixture.py <dest>`: build the sample project, e.g. to test the companion
+    # app's `project-log check` against the same fixture as log_check.py (it should say Healthy
+    # when checked with today = 2026-12-18).
+    import sys
+    if len(sys.argv) != 2 or pathlib.Path(sys.argv[1]).exists():
+        sys.exit("usage: python3 _kit/tests/fixture.py <new-folder>")
+    print(build(sys.argv[1]))

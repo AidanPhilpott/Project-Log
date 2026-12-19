@@ -18,6 +18,12 @@ The health check only ran when someone remembered to ask, and it was all by hand
   - An extra Actions column after Done failed conformance, though `_templates/README.md` allows extra columns at the end.
   - Open-question rows with no `Q-nnn` ID weren't flagged.
   - Opening the kit repo in Claude triggered `log-setup` on the kit itself. Setup now recognises the kit's own repository and stops unless told otherwise.
+- **Session check as a hook.** `.claude/settings.json` runs `log_check.py --brief` at SessionStart, so the drift check before your first message is computed, not done in Claude's head, and matches the weekly check. It prints nothing when all is well, never fails a session, and `CLAUDE.md` keeps a one-line fallback for tools without hooks.
+- **Check 8 (decisions drift) heuristic** in `log_check.py`: Decisions bullets from the last 90 days that mention dates, scope, extensions, delays or conventions, with no decision record citing that meeting, are listed as candidates for Claude to confirm.
+- **"Kit update available"** in the weekly issue: the workflow compares the project's `kit.json` version with the kit repo's latest `vX.Y.Z` tag (silent if the kit repo isn't reachable).
+- **`.github/workflows/kit-release.yml`** (kit repo only): when a merge changes the version, it re-runs the tests, tags `vX.Y.Z` and publishes a release with that changelog section. Setup deletes it in projects; upgrades never copy it.
+- **`CLAUDE.md` trimmed** from 8.6 KB to 8.0 KB (context-file routing rows grouped, the session check and Rule 9 shortened). It's loaded on every session and every scheduled run.
+- `_kit/tests/fixture.py <dest>` builds the sample project on its own, as a shared fixture for the companion app's `project-log check`.
 - `log-setup` keeps `.github/` on GitHub (deletes it elsewhere) and offers to schedule the cleanup. `kit_upgrade.py` treats the two workflows as kit-owned, so upgrades replace them.
 
 ## 3.2.0 (2026-12-11): closing and bagging projects

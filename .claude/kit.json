@@ -31,19 +31,20 @@
     }
   },
   "files": {
+    ".claude/settings.json": "0fb833f4476be103",
     ".claude/skills/experiment-capture/SKILL.md": "eb46b3db6bd545ba",
-    ".claude/skills/log-cleanup/SKILL.md": "3e7031c5ef529c3f",
+    ".claude/skills/log-cleanup/SKILL.md": "d12bfe94b2775043",
     ".claude/skills/log-cleanup/helpers/log_fix.py": "83cd48d415e21506",
     ".claude/skills/log-closeout/SKILL.md": "9ae63b5ca31898f2",
-    ".claude/skills/log-health-check/SKILL.md": "c77a10d2cb348114",
-    ".claude/skills/log-health-check/helpers/log_check.py": "6e737c4c2ea47db9",
+    ".claude/skills/log-health-check/SKILL.md": "84f8107eac80bc66",
+    ".claude/skills/log-health-check/helpers/log_check.py": "669ce9647960279b",
     ".claude/skills/log-intake/SKILL.md": "3c284a0343dec8b8",
     ".claude/skills/log-migrate/SKILL.md": "deb78f18a242ce89",
     ".claude/skills/log-migrate/helpers/conformance.py": "6ca1f144c739f128",
     ".claude/skills/log-migrate/helpers/log_migrate_v3.py": "6417f44d14d937fb",
-    ".claude/skills/log-setup/SKILL.md": "957d82dcb8b3b2b2",
+    ".claude/skills/log-setup/SKILL.md": "cd283ef9eab6659c",
     ".claude/skills/log-upgrade/SKILL.md": "911a9e8aa7857046",
-    ".claude/skills/log-upgrade/helpers/kit_upgrade.py": "23108f892f061814",
+    ".claude/skills/log-upgrade/helpers/kit_upgrade.py": "e312dd25712b9690",
     ".claude/skills/log-weekly-summary/SKILL.md": "c5a339babeaa9181",
     ".claude/skills/research-1-interview-analysis/SKILL.md": "3ec0bb74174a0fdb",
     ".claude/skills/research-1-interview-analysis/template.md": "1619d9e3158e2e41",
@@ -52,10 +53,10 @@
     ".claude/skills/research-3-higher-order-synthesis/template.md": "290222e23077832b",
     ".claude/skills/research-4-design-activation-brief/SKILL.md": "7ab7dcf352890185",
     ".claude/skills/research-5-client-readout/SKILL.md": "73f59bc0c5ebefce",
-    ".github/workflows/log-check.yml": "6f8d9d83b5c82827",
+    ".github/workflows/log-check.yml": "e2b1657c6ded597c",
     ".github/workflows/log-cleanup.yml": "315608cb13b562a4",
     ".gitignore": "b49a2fd93fe839ab",
-    "CLAUDE.md": "5e0d1ed90434d537",
+    "CLAUDE.md": "04ed0104df561a38",
     "_raw/README.md": "c14e6b9e0c286222",
     "_templates/README.md": "01261eb0291258d5",
     "_templates/asset-register.md": "20917266f0cd6635",
@@ -91,11 +92,18 @@
     ".claude/skills/experiment-capture/SKILL.md": [
       "654677bde29b57e3"
     ],
+    ".claude/skills/log-cleanup/SKILL.md": [
+      "3e7031c5ef529c3f"
+    ],
     ".claude/skills/log-health-check/SKILL.md": [
       "550ed18240b9fc84",
       "62f84e127a806d7b",
       "6de4da539358b50c",
-      "c0e6717b4a0fa8d8"
+      "c0e6717b4a0fa8d8",
+      "c77a10d2cb348114"
+    ],
+    ".claude/skills/log-health-check/helpers/log_check.py": [
+      "6e737c4c2ea47db9"
     ],
     ".claude/skills/log-intake/SKILL.md": [
       "17eb1f87a5f5ebda",
@@ -115,6 +123,7 @@
     ],
     ".claude/skills/log-setup/SKILL.md": [
       "3cc39da36f16cbdd",
+      "957d82dcb8b3b2b2",
       "b72193797f5f7164",
       "b93b15fc44e639c6",
       "cf0be142be397050",
@@ -125,6 +134,7 @@
       "286f5601d73efdba"
     ],
     ".claude/skills/log-upgrade/helpers/kit_upgrade.py": [
+      "23108f892f061814",
       "7acb4ca80c6ac929"
     ],
     ".claude/skills/log-weekly-summary/SKILL.md": [
@@ -164,8 +174,12 @@
     ".claude/skills/research-5-client-readout/SKILL.md": [
       "d92d45318b67f17c"
     ],
+    ".github/workflows/log-check.yml": [
+      "6f8d9d83b5c82827"
+    ],
     "CLAUDE.md": [
       "0984f78b79dbc05b",
+      "5e0d1ed90434d537",
       "8d04febf36f7b842"
     ],
     "SETUP.md": [
@@ -301,5 +315,5 @@
       "f404f682cf7de021"
     ]
   },
-  "built": "2026-12-18"
+  "built": "2026-12-19"
 }

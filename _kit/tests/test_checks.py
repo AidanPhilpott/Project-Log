@@ -192,6 +192,66 @@ class TestPlanted(Base):
         self.assertTrue(any(i["check"] == 12 and "project summary" in i["msg"] for i in items), items)
 
 
+class TestDecisionsDrift(Base):
+    def test_8_unrecorded_timeline_decision(self):
+        self.edit("meetings/2026-12-08_weekly-sync.md", "## Decisions\n\n- None.",
+                  "## Decisions\n\n- **Launch moves to March:** decided by Pat Kim.")
+        _, _, items = self.findings(8, "should")
+        self.assertTrue(any("Launch moves to March" in i["msg"] for i in items), items)
+
+    def test_8_recorded_decision_not_flagged(self):
+        self.edit("meetings/2026-12-08_weekly-sync.md", "## Decisions\n\n- None.",
+                  "## Decisions\n\n- **Launch moves to March:** decided by Pat Kim.")
+        (self.P / "decisions/2026-12-08_launch-date.md").write_text(
+            "---\ntype: decision\ndate: 2026-12-08\nmade_by: [Pat Kim]\nstatus: decided\nchanges: timeline\n"
+            "source: meetings/2026-12-08_weekly-sync.md\n---\n\n# Decision: launch date\n")
+        _, _, items = self.findings(8)
+        self.assertFalse(items, items)
+
+    def test_8_ordinary_decision_not_flagged(self):
+        self.edit("meetings/2026-12-08_weekly-sync.md", "## Decisions\n\n- None.",
+                  "## Decisions\n\n- **Use the blue palette:** decided by Ana Ruiz.")
+        _, _, items = self.findings(8)
+        self.assertFalse(items, items)
+
+
+class TestSessionHook(Base):
+    def hook(self):
+        settings = json.loads((self.P / ".claude/settings.json").read_text())
+        cmd = settings["hooks"]["SessionStart"][0]["hooks"][0]["command"]
+        env = {"CLAUDE_PROJECT_DIR": str(self.P), "PATH": "/usr/bin:/bin:/usr/local/bin"}
+        return subprocess.run(["bash", "-c", cmd], capture_output=True, text=True, env=env)
+
+    def test_silent_when_healthy(self):
+        # The fixture is healthy for 2026-12-18; the hook uses the real date, so only check it
+        # never fails and prints the session-check header or nothing.
+        p = self.hook()
+        self.assertEqual(p.returncode, 0)
+        self.assertTrue(p.stdout == "" or p.stdout.startswith("Project Log session check"), p.stdout)
+
+    def test_brief_reports_drift_in_one_block(self):
+        self.edit("CLAUDE.md", "`Last meeting note: 2026-12-15`", "`Last meeting note: 2026-12-01`")
+        p = subprocess.run([sys.executable, "-I", str(CHECK), str(self.P), "--brief", "--today", fixture.TODAY],
+                           capture_output=True, text=True)
+        self.assertTrue(p.stdout.startswith("Project Log session check (2026-12-18"), p.stdout)
+        self.assertIn("Last meeting note", p.stdout)
+
+    def test_brief_silent_when_healthy_or_closed(self):
+        p = subprocess.run([sys.executable, "-I", str(CHECK), str(self.P), "--brief", "--today", fixture.TODAY],
+                           capture_output=True, text=True)
+        self.assertEqual(p.stdout, "")
+        self.edit("CLAUDE.md", "`State: active`", "`State: closed 2026-12-17`")
+        p = subprocess.run([sys.executable, "-I", str(CHECK), str(self.P), "--brief", "--today", fixture.TODAY],
+                           capture_output=True, text=True)
+        self.assertEqual(p.stdout, "")
+
+    def test_hook_never_fails_on_broken_project(self):
+        (self.P / "context/plan.md").unlink()
+        p = self.hook()
+        self.assertEqual(p.returncode, 0)
+        self.assertEqual(p.stdout, "")
+
+
 FIX = KIT / ".claude/skills/log-cleanup/helpers/log_fix.py"
 
 

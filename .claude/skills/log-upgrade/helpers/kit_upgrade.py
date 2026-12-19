@@ -19,7 +19,7 @@ import sys, json, hashlib, shutil, re, difflib, pathlib, datetime
 MANIFEST = ".claude/kit.json"
 
 # Never copied into a project: kit-only docs and markers, and the kit guide README.
-KIT_ONLY = ("_kit/", ".git/", ".log-setup-pending", "README.md")
+KIT_ONLY = ("_kit/", ".git/", ".log-setup-pending", "README.md", ".github/workflows/kit-release.yml")
 # Files the kit owns outright: replaced on upgrade unless the project edited them.
 KIT_OWNED = (".claude/", "_templates/", "_raw/README.md", ".github/workflows/log-check.yml", ".github/workflows/log-cleanup.yml")
 # Merged by Claude with the user, never replaced by the helper.

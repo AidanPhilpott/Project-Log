@@ -68,7 +68,7 @@ Each one comes from a real post-mortem. Don't skip them, even if the user is eag
    - **`.github/workflows/`** holds the weekly health check (`log-check.yml`, free) and the opt-in Claude cleanup (`log-cleanup.yml`, off until configured). Keep both on GitHub. On any other host, or with no git, delete `.github/`.
    - Ask once: *"Want the log tidied automatically every week? I can schedule a cleanup that opens a PR with the safe fixes."* If yes, follow "Run it on a schedule" in `.claude/skills/log-cleanup/SKILL.md` once the first commit is pushed.
    - **Never edit files in `.claude/skills/` or `_templates/` during setup** (pruning whole modules is fine). They're kit files: `log-upgrade` replaces them with newer versions, and an edited copy can't be upgraded automatically. Project-specific settings go in `CLAUDE.md`.
-6. **Clean up:** delete `.log-setup-pending` (or `.log-setup-skipped`) and the `_kit/` folder.
+6. **Clean up:** delete `.log-setup-pending` (or `.log-setup-skipped`), the `_kit/` folder and `.github/workflows/kit-release.yml` (it releases the kit, not projects).
 7. **Verify:** search `CLAUDE.md`, `README.md` and the four filled context files for leftover `[placeholders]` (ignore markdown links). Replace each with a real answer or `TBD: ask <person>`. **Every `TBD` also gets a row in `open-questions.md`** (owner = that person), so the health check can see it. Related TBDs can share one row (e.g. "Acme contact details"). Delete example table rows once real rows are in. `>` guidance notes stay.
 8. **Report back** in a few lines: what was filled in, what's still TBD, and the next step (usually: "drop your kickoff materials into `_raw/` and I'll run `log-intake`").
 

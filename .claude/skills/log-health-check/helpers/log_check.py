@@ -1,10 +1,12 @@
 """Project Log mechanical health check. Standard library only; run with `python3 -I`.
 
-  python3 -I log_check.py <project> [--today YYYY-MM-DD] [--json] [--fail-on must|should|never]
+  python3 -I log_check.py <project> [--today YYYY-MM-DD] [--json | --brief] [--fail-on must|should|never]
 
-Runs every check in the log-health-check table that needs no judgement (all but 8,
-"Decisions drift") and prints the report in the skill's format, or JSON with --json.
-Read-only: it never changes a file.
+Runs every check in the log-health-check table. Check 8 ("Decisions drift") is a
+keyword heuristic here: it lists candidates for Claude to confirm, never a verdict.
+Prints the report in the skill's format, JSON with --json, or with --brief only the
+must/should lines (nothing at all when healthy, closed or not set up), which is what the
+SessionStart hook in .claude/settings.json feeds to Claude. Read-only: never changes a file.
 
 Exit status: 0 = nothing at or above --fail-on (default `must`), 1 = findings at or above
 it, 2 = not a Project Log, or setup hasn't run yet (`.log-setup-pending`).
@@ -22,6 +24,10 @@ KEY_FILES = ("CLAUDE.md", "README.md", "context/project-overview.md", "context/p
              "context/plan.md", "context/risks-and-assumptions.md")
 # [Capitalised placeholder] not followed by "(" (a markdown link) and not a task-list box.
 PLACEHOLDER_TEXT = re.compile(r"(?<!\!)\[([A-Z][^\]\n]{0,80})\](?!\()")
+# Words in a meeting's Decisions bullet that suggest a scope, timeline or convention change (check 8).
+DRIFT_WORDS = re.compile(r"\b(extend(ed|s)?|extension|descop\w*|de-scop\w*|re-?scop\w*|scope|deadline|end date|go-live|"
+                         r"launch (date|moves?|moved)|postpon\w*|delay(ed)?|push(ed)? (back|to)|moved? to (\d|jan|feb|mar|apr|may|"
+                         r"jun|jul|aug|sep|oct|nov|dec|q\d|next)|slip(s|ped)?|convention|from now on|going forward)\b", re.I)
 INTERVAL_DAYS = {"daily": 1, "twice weekly": 3, "twice a week": 3, "weekly": 7, "biweekly": 14,
                  "fortnightly": 14, "every two weeks": 14, "every 2 weeks": 14, "monthly": 30}
 
@@ -366,6 +372,17 @@ def run(P, today):
         R.add(9, "should", f"The end date ({end}) has passed but the project isn't closed", "CLAUDE.md",
               fix="Run log-closeout, or record the extension (closeout/CHECKLIST.md)")
 
+    # 8 Decisions drift (heuristic: candidates for Claude to confirm)
+    recorded = " ".join(read(P, f.relative_to(P).as_posix()) for f in (P / "decisions").glob("20*.md"))
+    for m in meetings:
+        if not m["date"] or (today - m["date"]).days > 90 or m["path"].split("/")[-1] in recorded:
+            continue
+        dec = m["text"].split("## Decisions", 1)[1].split("\n## ", 1)[0] if "## Decisions" in m["text"] else ""
+        for i, b in enumerate(re.findall(r"^\s*[-*] (.+)$", dec, re.M)):
+            if DRIFT_WORDS.search(b) and not b.lower().lstrip("*").startswith(("none", "[decision]")):
+                R.add(8, "should", f"Possible unrecorded scope/timeline decision: {re.sub(r'[*]', '', b)[:90]}", m["path"],
+                      fix="Confirm; if it changes scope, dates or a convention, write a decision record (log-intake)")
+
     # 11 Glossary backlog
     gl = read(P, "context/glossary.md")
     if "## Heard but not yet defined" in gl:
@@ -398,12 +415,12 @@ def run(P, today):
 # ---------------------------------------------------------------- output
 
 CHECK_NAMES = {1: "Questions", 2: "Reporting cadence", 3: "Cadence vs timeline", 4: "Status block", 5: "Meeting log integrity",
-               6: "Meeting gaps", 7: "Overdue actions", 9: "Plan freshness", 10: "Placeholders and TBDs", 11: "Glossary backlog",
+               6: "Meeting gaps", 8: "Decisions drift", 7: "Overdue actions", 9: "Plan freshness", 10: "Placeholders and TBDs", 11: "Glossary backlog",
                12: "Close-out readiness", 13: "Unmerged work", 14: "Sync conflicts", 15: "Format conformance"}
 
 
 def render(R, meta):
-    out = [f"**{meta['verdict']}** (checked {meta['today']}; check 8, decisions drift, needs Claude)", ""]
+    out = [f"**{meta['verdict']}** (checked {meta['today']}; check 8 lists candidates only, so confirm those)", ""]
     icon = {"must": "🔴 Must fix:  ", "should": "🟡 Should fix:", "info": "⚪ Info:      "}
     order = sorted(R.items, key=lambda i: (-LEVELS[i["level"]], i["check"]))
     for i in order:
@@ -414,6 +431,20 @@ def render(R, meta):
     fine = [n for c, n in CHECK_NAMES.items() if c not in flagged]
     if fine:
         out.append(f"🟢 Fine:        {', '.join(fine)}")
+    return "\n".join(out)
+
+
+def render_brief(R, meta, limit=12):
+    """One short block for the SessionStart hook; empty when there's nothing to say."""
+    items = sorted((i for i in R.items if i["level"] in ("must", "should")), key=lambda i: (-LEVELS[i["level"]], i["check"]))
+    if not items or meta["verdict"] == "Closed":
+        return ""
+    out = [f"Project Log session check ({meta['today']}, log_check.py): {meta['verdict']}. "
+           "Mention this in one line before the user's request and offer log-health-check (or log-cleanup)."]
+    for i in items[:limit]:
+        out.append(f"- {'MUST' if i['level'] == 'must' else 'should'}: {CHECK_NAMES.get(i['check'], i['check'])}: {i['msg']}")
+    if len(items) > limit:
+        out.append(f"- …and {len(items) - limit} more")
     return "\n".join(out)
 
 
@@ -429,11 +460,16 @@ def main(argv):
         return 2
     if (P / ".log-setup-pending").exists() or (P / "_kit").exists():
         msg = "Setup hasn't run yet (.log-setup-pending or _kit/ is present): nothing to check."
-        print(json.dumps(dict(verdict="Not set up", items=[], message=msg)) if "--json" in args else msg)
+        if "--brief" not in args:
+            print(json.dumps(dict(verdict="Not set up", items=[], message=msg)) if "--json" in args else msg)
         return 2
     R, meta = run(P, today)
     if "--json" in args:
         print(json.dumps(dict(meta, items=R.items), indent=2, default=str))
+    elif "--brief" in args:
+        brief = render_brief(R, meta)
+        if brief:
+            print(brief)
     else:
         print(render(R, meta))
     threshold = {"must": 3, "should": 2, "never": 99}[fail_on]
